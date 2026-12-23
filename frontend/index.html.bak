@@ -1,0 +1,1542 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog & Gallery • The World Travel Guy (Warm Paper Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --surface: #FFFFFF;
+      --accent: #C85A32;
+      --coral: #FF7A59;
+      --ink: #2A2421;
+      --muted: #6E6259;
+      --rule: #E8DFD3;
+      --nav-dark: #111315;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Newsreader", Georgia, serif;
+      line-height: 1.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-dark);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav-links a { color: #E5E7EB; text-decoration: none; position: relative; }
+    .nav-links a:hover, .nav-links a.active { color: var(--coral); }
+
+    .dropdown { position: relative; }
+    .dropdown-toggle {
+      background: transparent;
+      border: 0;
+      color: #E5E7EB;
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 0;
+    }
+    .dropdown-toggle:hover, .dropdown.open .dropdown-toggle {
+      color: var(--coral);
+      border-bottom: 2px solid var(--coral);
+    }
+    .mega-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 260px;
+      background: #141619;
+      border: 1px solid rgba(255,255,255,0.12);
+      z-index: 60;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+    }
+    .dropdown.open .mega-menu { display: block; }
+    .region-item { position: relative; }
+    .region-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: #F3F4F6;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+    }
+    .region-btn:hover, .region-item.active .region-btn {
+      color: var(--coral);
+      background: rgba(255,255,255,0.04);
+    }
+    .sub-menu {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 100%;
+      min-width: 210px;
+      background: #191C20;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 0;
+    }
+    .region-item.active .sub-menu { display: block; }
+    .sub-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #E5E7EB;
+      font-size: 0.82rem;
+      text-decoration: none;
+    }
+    .sub-menu a:hover { color: var(--coral); background: rgba(255,255,255,0.04); }
+
+    .hero {
+      height: 340px;
+      background:
+        linear-gradient(rgba(17, 19, 21, 0.35), rgba(17, 19, 21, 0.45)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      margin: 0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero p { margin: 8px 0 0; font-size: 1.15rem; }
+
+    .container {
+      max-width: 1280px;
+      margin: 48px auto 64px;
+      padding: 0 24px;
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .section-heading h2 {
+      font-family: "Fraunces", Georgia, serif;
+      margin: 0;
+      font-size: 1.85rem;
+    }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .travel-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    .travel-card img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      display: block;
+    }
+    .travel-card-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-tags { font-size: 0.84rem; color: var(--accent); margin-bottom: 8px; }
+    .travel-card h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.32rem; margin: 0 0 10px; }
+    .card-rule { width: 48px; height: 1px; background: var(--accent); margin: 4px auto 14px; }
+    .travel-card p { color: var(--muted); font-size: 0.96rem; margin: 0 0 18px; flex: 1; }
+    .read-more-btn {
+      align-self: center;
+      background: var(--coral);
+      color: #fff;
+      border: 0;
+      padding: 10px 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .read-more-btn:hover { background: var(--accent); }
+
+    .grid-footer {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-section { margin-top: 64px; }
+    .gallery-banner {
+      position: relative;
+      height: 210px;
+      background:
+        linear-gradient(rgba(17, 19, 21, 0.35), rgba(17, 19, 21, 0.35)),
+        url("https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=1600&q=80") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.75rem;
+      margin-bottom: 24px;
+    }
+    .gallery-banner::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 18px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--paper) 0 10px,
+        transparent 10px 16px
+      );
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .gallery-tile {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .gallery-tile img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .gallery-tile:hover img { transform: scale(1.04); }
+
+    .workspace {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .panel { background: var(--surface); border: 1px solid var(--rule); padding: 24px; }
+    .panel h2, .panel h3 { font-family: "Fraunces", Georgia, serif; margin-top: 0; }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .btn { padding: 10px 16px; border: 0; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+    .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+    .btn.small { padding: 6px 10px; font-size: 0.82rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tabs button { flex: 1; padding: 8px; border: 1px solid var(--rule); background: var(--paper); cursor: pointer; font-weight: 600; }
+    .tabs button.active { background: var(--nav-dark); color: #fff; border-color: var(--nav-dark); }
+    .card-actions { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .status-msg { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
+
+    .get-in-touch {
+      margin-top: 64px;
+      min-height: 360px;
+      background:
+        linear-gradient(rgba(17, 19, 21, 0.45), rgba(17, 19, 21, 0.52)),
+        url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&q=80") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 48px 24px;
+    }
+    .get-in-touch h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      letter-spacing: 0.05em;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+    .get-in-touch p { margin: 6px 0; font-size: 1.08rem; }
+    .get-in-touch a { color: var(--coral); font-weight: 700; text-decoration: none; }
+    .plane-btn {
+      margin-top: 18px;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .plane-btn:hover { color: var(--coral); transform: translateY(-2px); }
+
+    .ig-section {
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .ig-header {
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ig-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0;
+    }
+    .ig-tile {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .ig-tile img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .ig-tile:hover img { transform: scale(1.05); }
+
+    .newsletter-band {
+      background: var(--surface);
+      padding: 52px 24px;
+      text-align: center;
+    }
+    .newsletter-band h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2rem;
+      margin: 0 0 8px;
+    }
+    .newsletter-band p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+    .newsletter-form {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      border: 1px solid #D1D5DB;
+      background: var(--paper);
+    }
+    .newsletter-form input {
+      flex: 1;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+    }
+    .newsletter-form button {
+      border: 0;
+      background: var(--nav-dark);
+      color: #fff;
+      padding: 0 26px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .newsletter-form button:hover { background: var(--accent); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 21, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow: auto;
+      padding: 24px;
+    }
+    .modal-card img { width: 100%; max-height: 420px; object-fit: cover; margin-bottom: 14px; }
+
+    footer {
+      background: var(--nav-dark);
+      color: #D1D5DB;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1000px) {
+      .card-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .ig-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .workspace { grid-template-columns: 1fr; }
+      .sub-menu { position: static; }
+    }
+    @media (max-width: 620px) {
+      .card-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .ig-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form button { padding: 12px; }
+    }
+  
+    .collab-section {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 32px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 32px;
+    }
+    .eyebrow-coral {
+      color: var(--coral);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .collab-copy h2, .contact-section h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2.1rem;
+      margin: 0 0 14px;
+    }
+    .collab-copy p { color: var(--muted); margin: 0 0 14px; }
+    .collab-collage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .collab-collage img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--rule);
+    }
+    .contact-section {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 32px;
+    }
+    .contact-portrait {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border: 1px solid var(--rule);
+      display: block;
+    }
+    .contact-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .collab-section, .contact-section { grid-template-columns: 1fr; }
+      .contact-portrait { height: 320px; }
+      .contact-row { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="#FFFFFF" stroke-width="1.8"/>
+          <path d="M2 12H22M12 2C15 6 15 18 12 22M12 2C9 6 9 18 12 22" stroke="#FF7A59" stroke-width="1.4"/>
+        </svg>
+        <span>The World Travel Guy</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#top">Home</a>
+        <a href="#blog-grid" class="active">Blog</a>
+
+        <div class="dropdown" id="destDropdown">
+          <button class="dropdown-toggle" type="button" onclick="toggleDestinations(event)">Destinations ▾</button>
+          <div class="mega-menu" id="megaMenu"></div>
+        </div>
+
+        <a href="#gallery-section">Gallery</a>
+        <a href="#contact-banner">Contact</a>
+        <a href="#composer-section">Write</a>
+        <a href="#auth-section" id="navAuthLink">Login</a>
+        <button class="btn small" type="button" onclick="copyLink()">Share</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div>
+      <h1>Blog</h1>
+      <p>Recent travel blog posts</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-heading" id="blog-grid">
+      <h2>Latest Dispatches</h2>
+      <div class="filter-bar" id="regionFilters"></div>
+      <div class="status-msg" id="postStatus"></div>
+    </div>
+
+    <div class="card-grid" id="postsGrid"></div>
+
+    <div class="grid-footer">
+      <span class="status-msg" id="postCountLabel"></span>
+      <button class="btn secondary" type="button" id="toggleAllBtn" onclick="toggleShowAll()">Show All 20+ Posts</button>
+    </div>
+
+    <section class="gallery-section" id="gallery-section">
+      <div class="gallery-banner">Some pictures from our travels</div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel" id="composer-section">
+        <h2 id="composerTitle">Publish a Travel Story</h2>
+        <input id="postTitle" type="text" placeholder="Headline (e.g. 5 Days in Meghalaya)" />
+        <input id="postTags" type="text" placeholder="Tags (e.g. Asia, Hiking, Bucket List)" />
+        <textarea id="postContent" placeholder="Write your trip notes..."></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="savePostBtn" type="button">Publish Post</button>
+          <button class="btn secondary" id="cancelEditBtn" type="button" style="display:none;">Cancel Edit</button>
+        </div>
+      </div>
+
+      <div class="panel" id="auth-section">
+        <div id="authLoggedOut">
+          <div class="tabs">
+            <button type="button" id="tabLogin" class="active">Login</button>
+            <button type="button" id="tabRegister">Register</button>
+          </div>
+          <input id="authName" type="text" placeholder="Full Name" style="display:none;" />
+          <input id="authEmail" type="email" placeholder="Email" />
+          <input id="authPassword" type="password" placeholder="Password" />
+          <button class="btn" style="width:100%;" id="authSubmitBtn" type="button">Sign In</button>
+        </div>
+
+        <div id="authLoggedIn" style="display:none;">
+          <h3>Signed in</h3>
+          <div id="currentUserLabel" style="color:var(--muted);margin-bottom:12px;"></div>
+          <button class="btn secondary" style="width:100%;" id="logoutBtn" type="button">Logout</button>
+        </div>
+        <div class="status-msg" id="authStatus"></div>
+      </div>
+    </section>
+  </main>
+
+  
+  <section class="collab-section" id="work-with-me">
+    <div class="collab-copy">
+      <div class="eyebrow-coral">Work With Me</div>
+      <h2>Collabs &amp; Field Media</h2>
+      <p>Together with tourism boards, eco-lodges, and gear brands, I craft grounded itineraries, destination essays, and visual stories for curious travelers.</p>
+      <p>Every guide on this site is built around real routes, transit realities, and field photography?from high-altitude ridges to coastal towns.</p>
+      <p>Available for press trips, custom route planning, sponsored dispatches, and aerial/editorial campaigns.</p>
+    </div>
+    <div class="collab-collage">
+      <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80" alt="Desert expedition" loading="lazy" />
+      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=80" alt="Heritage architecture" loading="lazy" />
+      <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=900&q=80" alt="Eco stay and terraces" loading="lazy" />
+      <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80" alt="Cultural landmark" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="contact-section" id="lets-talk">
+    <img class="contact-portrait" src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80" alt="Mountain expedition" loading="lazy" />
+    <div>
+      <div class="eyebrow-coral">Contact</div>
+      <h2>Let?s talk!</h2>
+      <form onsubmit="handleInlineContact(event)">
+        <div class="contact-row">
+          <input id="inlineName" type="text" required placeholder="Name*" />
+          <input id="inlineEmail" type="email" required placeholder="Email*" />
+          <input id="inlineSubject" type="text" placeholder="Subject" />
+        </div>
+        <textarea id="inlineMessage" required placeholder="Your Message"></textarea>
+        <button class="btn" type="submit">Submit</button>
+        <div class="status-msg" id="inlineContactStatus"></div>
+      </form>
+    </div>
+  </section>
+
+
+  <section class="get-in-touch" id="contact-banner">
+    <div>
+      <h2>Get In Touch</h2>
+      <p>Feel free to <a href="#composer-section" onclick="openContactModal(event)">contact me</a> if you have travel questions, comments, or suggestions.</p>
+      <p>I’ll try to get back to you!</p>
+      <button class="plane-btn" type="button" aria-label="Send message" onclick="openContactModal(event)">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.8 2.2a1 1 0 0 0-1.05-.18L2.6 9.3a1 1 0 0 0 .06 1.88l6.78 2.38 2.38 6.78a1 1 0 0 0 1.88.06l7.28-18.15a1 1 0 0 0-.18-1.05ZM12.8 18.2l-1.62-4.62 6.45-6.45-6.45 5.14L6.56 10.6 19.6 5.4l-6.8 12.8Z"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="ig-section" id="instagram-section">
+    <div class="ig-header">◎ Instagram</div>
+    <div class="ig-strip" id="igStrip"></div>
+  </section>
+
+  <section class="newsletter-band" id="newsletter-section">
+    <h2>Newsletter</h2>
+    <p>Subscribe to my newsletter for more blog posts &amp; tips. Let’s stay updated!</p>
+    <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+      <input id="newsletterEmail" type="email" required placeholder="Email..." />
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="status-msg" id="newsletterStatus"></div>
+  </section>
+
+  <div class="modal-backdrop" id="readerModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <img id="modalImg" src="" alt="" style="display:none;" />
+      <div class="card-tags" id="modalTags"></div>
+      <h2 id="modalTitle" style="font-family:'Fraunces',serif;margin:6px 0 12px;"></h2>
+      <p id="modalBody" style="margin:0 0 18px;"></p>
+      <div id="contactFormBox" style="display:none;">
+        <input id="contactName" type="text" placeholder="Your Name" />
+        <input id="contactEmail" type="email" placeholder="Your Email" />
+        <textarea id="contactMessage" placeholder="Your travel question or note..."></textarea>
+        <button class="btn" type="button" onclick="submitContactNote()">Send Note</button>
+        <div class="status-msg" id="contactStatus"></div>
+        <br />
+      </div>
+      <button class="btn secondary" type="button" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <footer>
+    The World Travel Guy — Warm Paper Editorial Edition · Express, JWT &amp; MongoDB Atlas
+  </footer>
+
+  <script>
+    const API_BASE =
+      location.hostname === "127.0.0.1" || location.hostname === "localhost"
+        ? "http://localhost:5000/api"
+        : "https://YOUR-RENDER-BACKEND.onrender.com/api";
+
+    const REGIONS = {
+      "Africa": ["Egypt", "Morocco", "Kenya", "South Africa"],
+      "Americas": ["Peru", "Patagonia", "Mexico", "Canada"],
+      "Asia": ["China", "Japan", "India", "Bhutan"],
+      "Caribbean": ["Barbados", "Jamaica", "Saint Lucia"],
+      "Europe": ["Dolomites", "Switzerland", "Greece", "Iceland"],
+      "Middle East": ["Jordan", "Lebanon", "Oman"],
+      "Oceania": ["New Zealand", "Fiji", "Australia"]
+    };
+
+        const STARTER_POSTS = [
+      {
+            "title": "45 Field Guide Stops In Dolomites",
+            "tags": [
+                  "Europe",
+                  "Hiking",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Dolomites (Europe). Built for full-time field documentation."
+      },
+      {
+            "title": "44 Field Guide Stops In Switzerland",
+            "tags": [
+                  "Europe",
+                  "Alps",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Switzerland (Europe). Built for full-time field documentation."
+      },
+      {
+            "title": "43 Field Guide Stops In Shanghai",
+            "tags": [
+                  "Asia",
+                  "Cities",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1548919973-5cef591cdbc9?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Shanghai (Asia). Built for full-time field documentation."
+      },
+      {
+            "title": "42 Field Guide Stops In Petra",
+            "tags": [
+                  "Middle East",
+                  "History",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Petra (Middle East). Built for full-time field documentation."
+      },
+      {
+            "title": "41 Field Guide Stops In Iceland",
+            "tags": [
+                  "Europe",
+                  "Road Trips",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Iceland (Europe). Built for full-time field documentation."
+      },
+      {
+            "title": "40 Field Guide Stops In Kyoto",
+            "tags": [
+                  "Asia",
+                  "Culture",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Kyoto (Asia). Built for full-time field documentation."
+      },
+      {
+            "title": "39 Field Guide Stops In Barbados",
+            "tags": [
+                  "Caribbean",
+                  "Beaches",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Barbados (Caribbean). Built for full-time field documentation."
+      },
+      {
+            "title": "38 Field Guide Stops In Machu Picchu",
+            "tags": [
+                  "Americas",
+                  "Hiking",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Machu Picchu (Americas). Built for full-time field documentation."
+      },
+      {
+            "title": "37 Field Guide Stops In Wadi Rum",
+            "tags": [
+                  "Middle East",
+                  "Desert",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Wadi Rum (Middle East). Built for full-time field documentation."
+      },
+      {
+            "title": "36 Field Guide Stops In Marrakech",
+            "tags": [
+                  "Africa",
+                  "Cities",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Marrakech (Africa). Built for full-time field documentation."
+      },
+      {
+            "title": "35 Field Guide Stops In Milford Sound",
+            "tags": [
+                  "Oceania",
+                  "Nature",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Milford Sound (Oceania). Built for full-time field documentation."
+      },
+      {
+            "title": "34 Field Guide Stops In Meghalaya",
+            "tags": [
+                  "Asia",
+                  "Hiking",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Meghalaya (Asia). Built for full-time field documentation."
+      },
+      {
+            "title": "33 Field Guide Stops In Santorini",
+            "tags": [
+                  "Europe",
+                  "Islands",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Santorini (Europe). Built for full-time field documentation."
+      },
+      {
+            "title": "32 Field Guide Stops In Kenya Safari",
+            "tags": [
+                  "Africa",
+                  "Wildlife",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Kenya Safari (Africa). Built for full-time field documentation."
+      },
+      {
+            "title": "31 Field Guide Stops In Patagonia",
+            "tags": [
+                  "Americas",
+                  "Mountains",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Patagonia (Americas). Built for full-time field documentation."
+      },
+      {
+            "title": "30 Field Guide Stops In Banff",
+            "tags": [
+                  "Americas",
+                  "Lakes",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Banff (Americas). Built for full-time field documentation."
+      },
+      {
+            "title": "29 Field Guide Stops In Bhutan",
+            "tags": [
+                  "Asia",
+                  "Bucket List",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Bhutan (Asia). Built for full-time field documentation."
+      },
+      {
+            "title": "28 Field Guide Stops In Fiji",
+            "tags": [
+                  "Oceania",
+                  "Beaches",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Fiji (Oceania). Built for full-time field documentation."
+      },
+      {
+            "title": "27 Field Guide Stops In Luxor & Aswan",
+            "tags": [
+                  "Africa",
+                  "History",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Luxor & Aswan (Africa). Built for full-time field documentation."
+      },
+      {
+            "title": "26 Field Guide Stops In Jamaica",
+            "tags": [
+                  "Caribbean",
+                  "Coast",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Jamaica (Caribbean). Built for full-time field documentation."
+      },
+      {
+            "title": "25 Field Guide Stops In Amalfi Coast",
+            "tags": [
+                  "Europe",
+                  "Coast",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Amalfi Coast (Europe). Built for full-time field documentation."
+      },
+      {
+            "title": "24 Field Guide Stops In Ladakh",
+            "tags": [
+                  "Asia",
+                  "Road Trips",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Ladakh (Asia). Built for full-time field documentation."
+      },
+      {
+            "title": "23 Field Guide Stops In Atacama Desert",
+            "tags": [
+                  "Americas",
+                  "Desert",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Atacama Desert (Americas). Built for full-time field documentation."
+      },
+      {
+            "title": "22 Field Guide Stops In Cape Town",
+            "tags": [
+                  "Africa",
+                  "Coast",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Cape Town (Africa). Built for full-time field documentation."
+      },
+      {
+            "title": "21 Field Guide Stops In Queenstown",
+            "tags": [
+                  "Oceania",
+                  "Adventure",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Queenstown (Oceania). Built for full-time field documentation."
+      },
+      {
+            "title": "20 Field Guide Stops In Cappadocia",
+            "tags": [
+                  "Middle East",
+                  "Bucket List",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Cappadocia (Middle East). Built for full-time field documentation."
+      },
+      {
+            "title": "19 Field Guide Stops In Saint Lucia",
+            "tags": [
+                  "Caribbean",
+                  "Islands",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Saint Lucia (Caribbean). Built for full-time field documentation."
+      },
+      {
+            "title": "18 Field Guide Stops In Hampi",
+            "tags": [
+                  "Asia",
+                  "History",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Hampi (Asia). Built for full-time field documentation."
+      },
+      {
+            "title": "17 Field Guide Stops In Scottish Highlands",
+            "tags": [
+                  "Europe",
+                  "Road Trips",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Scottish Highlands (Europe). Built for full-time field documentation."
+      },
+      {
+            "title": "16 Field Guide Stops In Oaxaca",
+            "tags": [
+                  "Americas",
+                  "Food",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Oaxaca (Americas). Built for full-time field documentation."
+      },
+      {
+            "title": "15 Field Guide Stops In Namibia",
+            "tags": [
+                  "Africa",
+                  "Desert",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Namibia (Africa). Built for full-time field documentation."
+      },
+      {
+            "title": "14 Field Guide Stops In Great Barrier Reef",
+            "tags": [
+                  "Oceania",
+                  "Diving",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Great Barrier Reef (Oceania). Built for full-time field documentation."
+      },
+      {
+            "title": "13 Field Guide Stops In Oman",
+            "tags": [
+                  "Middle East",
+                  "Canyons",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Oman (Middle East). Built for full-time field documentation."
+      },
+      {
+            "title": "12 Field Guide Stops In Dominica",
+            "tags": [
+                  "Caribbean",
+                  "Rainforest",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Dominica (Caribbean). Built for full-time field documentation."
+      },
+      {
+            "title": "11 Field Guide Stops In Chiang Mai",
+            "tags": [
+                  "Asia",
+                  "Culture",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Chiang Mai (Asia). Built for full-time field documentation."
+      },
+      {
+            "title": "10 Field Guide Stops In Lofoten Islands",
+            "tags": [
+                  "Europe",
+                  "Arctic",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Lofoten Islands (Europe). Built for full-time field documentation."
+      },
+      {
+            "title": "9 Field Guide Stops In Yosemite",
+            "tags": [
+                  "Americas",
+                  "Hiking",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Yosemite (Americas). Built for full-time field documentation."
+      },
+      {
+            "title": "8 Field Guide Stops In Zanzibar",
+            "tags": [
+                  "Africa",
+                  "Beaches",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Zanzibar (Africa). Built for full-time field documentation."
+      },
+      {
+            "title": "7 Field Guide Stops In Tasmania",
+            "tags": [
+                  "Oceania",
+                  "Hiking",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Tasmania (Oceania). Built for full-time field documentation."
+      },
+      {
+            "title": "6 Field Guide Stops In Lebanon",
+            "tags": [
+                  "Middle East",
+                  "Cities",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Lebanon (Middle East). Built for full-time field documentation."
+      },
+      {
+            "title": "5 Field Guide Stops In Aruba",
+            "tags": [
+                  "Caribbean",
+                  "Coast",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Aruba (Caribbean). Built for full-time field documentation."
+      },
+      {
+            "title": "4 Field Guide Stops In Rann of Kutch",
+            "tags": [
+                  "Asia",
+                  "Bucket List",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1548919973-5cef591cdbc9?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Rann of Kutch (Asia). Built for full-time field documentation."
+      },
+      {
+            "title": "3 Field Guide Stops In Azores",
+            "tags": [
+                  "Europe",
+                  "Volcanoes",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Azores (Europe). Built for full-time field documentation."
+      },
+      {
+            "title": "2 Field Guide Stops In Salta",
+            "tags": [
+                  "Americas",
+                  "Road Trips",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Salta (Americas). Built for full-time field documentation."
+      },
+      {
+            "title": "1 Field Guide Stops In Victoria Falls",
+            "tags": [
+                  "Africa",
+                  "Nature",
+                  "Field Notes"
+            ],
+            "img": "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=80",
+            "content": "Practical route notes, best light windows, and transit tips for Victoria Falls (Africa). Built for full-time field documentation."
+      }
+];
+
+    const GALLERY_PHOTOS = [
+      { title: "Tikal Ruins, Guatemala", url: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80" },
+      { title: "Volcano Ridge at Dawn", url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=80" },
+      { title: "Cliffside Monastery, Bhutan", url: "https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80" },
+      { title: "Mountain Terrace Trails", url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80" },
+      { title: "Desert Caravan Dunes", url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80" },
+      { title: "Emerald Lagoon Cliffs", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80" },
+      { title: "Glacier Lake Peaks", url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=80" },
+      { title: "Great Wall Ridge", url: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=900&q=80" }
+    ];
+
+    const IG_PHOTOS = [
+      { title: "Palm Coastline", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80" },
+      { title: "Sea Stack Bay", url: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=700&q=80" },
+      { title: "Wildlife Trail", url: "https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=700&q=80" },
+      { title: "Ocean Cliff Temple", url: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700&q=80" },
+      { title: "Limestone Peaks", url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700&q=80" },
+      { title: "Rice Terraces", url: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=700&q=80" }
+    ];
+
+    let activeFilter = "All";
+    let showAllPosts = true;
+    let authMode = "login";
+    let editingPostId = null;
+    let combinedPosts = [...STARTER_POSTS];
+
+    function getToken() { return localStorage.getItem("token"); }
+    function getUser() {
+      try { return JSON.parse(localStorage.getItem("user") || "null"); } catch { return null; }
+    }
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function buildMegaMenu() {
+      const menu = document.getElementById("megaMenu");
+      const entries = Object.entries(REGIONS);
+      menu.innerHTML = entries.map(([region, places], idx) => `
+        <div class="region-item ${idx === 0 ? "active" : ""}" onmouseenter="setActiveRegion(this)">
+          <button class="region-btn" type="button"><span>🌍 ${region}</span><span>›</span></button>
+          <div class="sub-menu">
+            ${places.map(p => `<a href="#blog-grid" onclick="filterByRegion('${region}', '${p}')">${p}</a>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+    window.toggleDestinations = function(e) {
+      e.stopPropagation();
+      document.getElementById("destDropdown").classList.toggle("open");
+    };
+    window.setActiveRegion = function(el) {
+      document.querySelectorAll(".region-item").forEach(n => n.classList.remove("active"));
+      el.classList.add("active");
+    };
+    document.addEventListener("click", () => document.getElementById("destDropdown").classList.remove("open"));
+
+    function buildFilters() {
+      const bar = document.getElementById("regionFilters");
+      const all = ["All", ...Object.keys(REGIONS)];
+      bar.innerHTML = all.map(r => `
+        <button class="chip ${activeFilter === r ? "active" : ""}" type="button" onclick="filterByRegion('${r}')">${r}</button>
+      `).join("");
+    }
+    window.filterByRegion = function(region, place = "") {
+      activeFilter = region;
+      buildFilters();
+      renderPosts();
+      if (place) {
+        document.getElementById("postStatus").textContent = `Showing ${region} — filtered for ${place}`;
+      }
+    };
+    window.toggleShowAll = function() {
+      showAllPosts = !showAllPosts;
+      renderPosts();
+    };
+
+    function buildGallery() {
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = GALLERY_PHOTOS.map((g, i) => `
+        <button class="gallery-tile" type="button" onclick="openGallery(${i})">
+          <img src="${g.url}" alt="${escapeHtml(g.title)}" />
+        </button>
+      `).join("");
+    }
+    window.openGallery = function(idx) {
+      const g = GALLERY_PHOTOS[idx];
+      if (!g) return;
+      document.getElementById("contactFormBox").style.display = "none";
+      document.getElementById("modalImg").src = g.url;
+      document.getElementById("modalImg").style.display = "block";
+      document.getElementById("modalTags").textContent = "Travel Gallery";
+      document.getElementById("modalTitle").textContent = g.title;
+      document.getElementById("modalBody").textContent = "Captured from our travel archive.";
+      document.getElementById("readerModal").style.display = "flex";
+    };
+
+    function buildInstagramStrip() {
+      const strip = document.getElementById("igStrip");
+      strip.innerHTML = IG_PHOTOS.map((item, i) => `
+        <button class="ig-tile" type="button" title="${escapeHtml(item.title)}" onclick="openIg(${i})">
+          <img src="${item.url}" alt="${escapeHtml(item.title)}" />
+        </button>
+      `).join("");
+    }
+    window.openIg = function(idx) {
+      const item = IG_PHOTOS[idx];
+      if (!item) return;
+      document.getElementById("contactFormBox").style.display = "none";
+      document.getElementById("modalImg").src = item.url;
+      document.getElementById("modalImg").style.display = "block";
+      document.getElementById("modalTags").textContent = "Instagram Dispatch";
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalBody").textContent = "Field snapshot from the latest route.";
+      document.getElementById("readerModal").style.display = "flex";
+    };
+
+    window.openContactModal = function(e) {
+      if (e) e.preventDefault();
+      document.getElementById("modalImg").style.display = "none";
+      document.getElementById("modalTags").textContent = "Contact";
+      document.getElementById("modalTitle").textContent = "Send a Travel Note";
+      document.getElementById("modalBody").textContent = "Questions, route tips, or collaboration notes.";
+      document.getElementById("contactStatus").textContent = "";
+      document.getElementById("contactFormBox").style.display = "block";
+      document.getElementById("readerModal").style.display = "flex";
+    };
+    window.submitContactNote = function() {
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const msg = document.getElementById("contactMessage").value.trim();
+      const status = document.getElementById("contactStatus");
+      if (!email || !msg) {
+        status.textContent = "Email and message are required.";
+        return;
+      }
+      status.textContent = `Note recorded for ${name || email}.`;
+      document.getElementById("contactMessage").value = "";
+    };
+
+    window.handleSubscribe = function(e) {
+      e.preventDefault();
+      const input = document.getElementById("newsletterEmail");
+      const status = document.getElementById("newsletterStatus");
+      status.textContent = `Subscribed ${input.value.trim()} to travel updates.`;
+      input.value = "";
+    };
+
+    function renderPosts() {
+      const grid = document.getElementById("postsGrid");
+      const currentUser = getUser();
+      const token = getToken();
+
+      const filtered = activeFilter === "All"
+        ? combinedPosts
+        : combinedPosts.filter(p => (p.tags || []).some(t => t.toLowerCase().includes(activeFilter.toLowerCase())));
+
+      const pool = filtered.length ? filtered : combinedPosts;
+      const visible = showAllPosts ? pool : pool.slice(0, 6);
+
+      document.getElementById("postCountLabel").textContent = `Showing ${visible.length} of ${pool.length} posts`;
+      document.getElementById("toggleAllBtn").textContent = showAllPosts ? "Compact View (6)" : `Show All (${pool.length})`;
+
+      grid.innerHTML = visible.map((post, idx) => {
+        const id = post._id || post.id;
+        const img = post.img || GALLERY_PHOTOS[idx % GALLERY_PHOTOS.length].url;
+        const tagsText = (post.tags && post.tags.length) ? post.tags.map(escapeHtml).join(" ◇ ") : "Travel ◇ Dispatch";
+        const excerpt = escapeHtml((post.content || "").slice(0, 140)) + ((post.content || "").length > 140 ? "..." : "");
+        const canManage = Boolean(id) && Boolean(token) && (!post.author?.email || !currentUser?.email || post.author.email === currentUser.email);
+        return `
+          <article class="travel-card">
+            <img src="${img}" alt="${escapeHtml(post.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80';" />
+            <div class="travel-card-body">
+              <div class="card-tags">${tagsText}</div>
+              <h3>${escapeHtml(post.title)}</h3>
+              <div class="card-rule"></div>
+              <p>${excerpt}</p>
+              <button class="read-more-btn" type="button" onclick="openPostModal(${idx})">Read More »</button>
+              ${canManage ? `
+                <div class="card-actions">
+                  <button class="btn secondary small" type="button" onclick='startEdit(${JSON.stringify(id)}, ${JSON.stringify(post.title || "")}, ${JSON.stringify((post.tags || []).join(", "))}, ${JSON.stringify(post.content || "")})'>Edit</button>
+                  <button class="btn secondary small" type="button" onclick='deletePost(${JSON.stringify(id)})'>Delete</button>
+                </div>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.openPostModal = function(idx) {
+      const post = combinedPosts[idx];
+      if (!post) return;
+      document.getElementById("contactFormBox").style.display = "none";
+      document.getElementById("modalImg").src = post.img || GALLERY_PHOTOS[0].url;
+      document.getElementById("modalImg").style.display = "block";
+      document.getElementById("modalTags").textContent = (post.tags || []).join(" ◇ ") || "Travel Dispatch";
+      document.getElementById("modalTitle").textContent = post.title;
+      document.getElementById("modalBody").textContent = post.content || "";
+      document.getElementById("readerModal").style.display = "flex";
+    };
+    window.closeModal = function() {
+      document.getElementById("readerModal").style.display = "none";
+    };
+
+    function syncAuthUI() {
+      const token = getToken();
+      const user = getUser();
+      const loggedIn = Boolean(token);
+      document.getElementById("authLoggedOut").style.display = loggedIn ? "none" : "block";
+      document.getElementById("authLoggedIn").style.display = loggedIn ? "block" : "none";
+      document.getElementById("navAuthLink").textContent = loggedIn ? "Account" : "Login";
+      document.getElementById("currentUserLabel").textContent = user?.email || user?.name || "Member";
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("authName").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
+      document.getElementById("authStatus").textContent = "";
+    }
+    document.getElementById("tabLogin").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("tabRegister").addEventListener("click", () => setAuthMode("register"));
+
+    document.getElementById("authSubmitBtn").addEventListener("click", async () => {
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const status = document.getElementById("authStatus");
+      status.textContent = "Please wait...";
+
+      const endpoint = authMode === "login" ? "/auth/login" : "/auth/register";
+      const payload = authMode === "login" ? { email, password } : { name, email, password };
+      try {
+        const res = await fetch(`${API_BASE}${endpoint}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { status.textContent = data.message || `Error ${res.status}`; return; }
+        if (data.token) localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user || { email, name }));
+        status.textContent = authMode === "login" ? "Logged in!" : "Registered & signed in!";
+        syncAuthUI();
+        loadPosts();
+      } catch (err) {
+        status.textContent = `Network error: ${err.message}`;
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      resetComposer();
+      syncAuthUI();
+      loadPosts();
+      document.getElementById("authStatus").textContent = "Logged out.";
+    });
+
+    function resetComposer() {
+      editingPostId = null;
+      document.getElementById("composerTitle").textContent = "Publish a Travel Story";
+      document.getElementById("savePostBtn").textContent = "Publish Post";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postTags").value = "";
+      document.getElementById("postContent").value = "";
+    }
+    document.getElementById("cancelEditBtn").addEventListener("click", resetComposer);
+
+    document.getElementById("savePostBtn").addEventListener("click", async () => {
+      const token = getToken();
+      const status = document.getElementById("postStatus");
+      if (!token) { status.textContent = "Please login first to publish or edit posts."; return; }
+      const title = document.getElementById("postTitle").value.trim();
+      const tags = document.getElementById("postTags").value.split(",").map(t => t.trim()).filter(Boolean);
+      const content = document.getElementById("postContent").value.trim();
+      if (!title || !content) { status.textContent = "Title and content are required."; return; }
+
+      const url = editingPostId ? `${API_BASE}/posts/${editingPostId}` : `${API_BASE}/posts`;
+      const method = editingPostId ? "PUT" : "POST";
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+          body: JSON.stringify({ title, content, tags })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { status.textContent = data.message || `Save failed (${res.status})`; return; }
+        status.textContent = editingPostId ? "Post updated!" : "Post published!";
+        resetComposer();
+        loadPosts();
+      } catch (err) {
+        status.textContent = `Network error: ${err.message}`;
+      }
+    });
+
+    async function loadPosts() {
+      try {
+        const res = await fetch(`${API_BASE}/posts`);
+        const data = await res.json().catch(() => []);
+        const posts = Array.isArray(data) ? data : (data.posts || []);
+        const starterDesc = [...STARTER_POSTS].sort((a, b) => (parseInt(b.title, 10) || 0) - (parseInt(a.title, 10) || 0));
+        combinedPosts = [...posts, ...starterDesc];
+      } catch {
+        combinedPosts = [...STARTER_POSTS];
+      }
+      renderPosts();
+    }
+
+    window.startEdit = function(id, title, tags, content) {
+      editingPostId = id;
+      document.getElementById("composerTitle").textContent = "Edit Travel Story";
+      document.getElementById("savePostBtn").textContent = "Update Post";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      document.getElementById("postTitle").value = title;
+      document.getElementById("postTags").value = tags;
+      document.getElementById("postContent").value = content;
+      document.getElementById("composer-section").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.deletePost = async function(id) {
+      const token = getToken();
+      const status = document.getElementById("postStatus");
+      if (!token) { status.textContent = "Please login first to delete posts."; return; }
+      if (!confirm("Delete this story permanently?")) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/posts/${id}`, {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { status.textContent = data.message || `Delete failed (${res.status})`; return; }
+        if (editingPostId === id) resetComposer();
+        status.textContent = "Post deleted.";
+        loadPosts();
+      } catch (err) {
+        status.textContent = `Network error: ${err.message}`;
+      }
+    };
+
+    window.copyLink = async function() {
+      const status = document.getElementById("postStatus");
+      try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = "Link copied!";
+      } catch {
+        status.textContent = "Copy failed — copy the URL from the address bar.";
+      }
+    };
+
+    buildMegaMenu();
+    buildFilters();
+    buildGallery();
+    buildInstagramStrip();
+    syncAuthUI();
+    loadPosts();
+  </script>
+</body>
+</html>

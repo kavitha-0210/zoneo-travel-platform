@@ -1,0 +1,2794 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZoneO ? World Travel Dispatches & Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --surface: #FFFFFF;
+      --accent: #C85A32;
+      --coral: #FF7A59;
+      --ink: #2A2421;
+      --muted: #6E6259;
+      --rule: #E8DFD3;
+      --nav-dark: #111315;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Newsreader", Georgia, serif;
+      line-height: 1.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-dark);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav-links a { color: #E5E7EB; text-decoration: none; position: relative; }
+    .nav-links a:hover, .nav-links a.active { color: var(--coral); }
+
+    .dropdown { position: relative; }
+    .dropdown-toggle {
+      background: transparent;
+      border: 0;
+      color: #E5E7EB;
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 0;
+    }
+    .dropdown-toggle:hover, .dropdown.open .dropdown-toggle {
+      color: var(--coral);
+      border-bottom: 2px solid var(--coral);
+    }
+    .mega-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 260px;
+      background: #141619;
+      border: 1px solid rgba(255,255,255,0.12);
+      z-index: 60;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+    }
+    .dropdown.open .mega-menu { display: block; }
+    .region-item { position: relative; }
+    .region-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: #F3F4F6;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+    }
+    .region-btn:hover, .region-item.active .region-btn {
+      color: var(--coral);
+      background: rgba(255,255,255,0.04);
+    }
+    .sub-menu {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 100%;
+      min-width: 210px;
+      background: #191C20;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 0;
+    }
+    .region-item.active .sub-menu { display: block; }
+    .sub-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #E5E7EB;
+      font-size: 0.82rem;
+      text-decoration: none;
+    }
+    .sub-menu a:hover { color: var(--coral); background: rgba(255,255,255,0.04); }
+
+    .hero {
+      height: 340px;
+      background:
+        linear-gradient(rgba(17, 19, 21, 0.35), rgba(17, 19, 21, 0.45)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      margin: 0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero p { margin: 8px 0 0; font-size: 1.15rem; }
+
+    .container {
+      max-width: 1280px;
+      margin: 48px auto 64px;
+      padding: 0 24px;
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .section-heading h2 {
+      font-family: "Fraunces", Georgia, serif;
+      margin: 0;
+      font-size: 1.85rem;
+    }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .travel-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    .travel-card img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      display: block;
+    }
+    .travel-card-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .guide-badge {
+      display: inline-block;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      color: var(--accent);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+    .card-tags { font-size: 0.84rem; color: var(--accent); margin-bottom: 8px; }
+    .travel-card h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.32rem; margin: 0 0 10px; }
+    .card-rule { width: 48px; height: 1px; background: var(--accent); margin: 4px auto 14px; }
+    .travel-card p { color: var(--muted); font-size: 0.96rem; margin: 0 0 18px; flex: 1; }
+    .read-more-btn {
+      align-self: center;
+      background: var(--coral);
+      color: #fff;
+      border: 0;
+      padding: 10px 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .read-more-btn:hover { background: var(--accent); }
+
+    .grid-footer {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-section { margin-top: 64px; }
+    .gallery-banner {
+      position: relative;
+      height: 210px;
+      background:
+        linear-gradient(rgba(17, 19, 21, 0.35), rgba(17, 19, 21, 0.35)),
+        url("https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=1600&q=80") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.75rem;
+      margin-bottom: 24px;
+    }
+    .gallery-banner::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 18px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--paper) 0 10px,
+        transparent 10px 16px
+      );
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .gallery-tile {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .gallery-tile img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .gallery-tile:hover img { transform: scale(1.04); }
+
+    .workspace {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .panel { background: var(--surface); border: 1px solid var(--rule); padding: 24px; }
+    .panel h2, .panel h3 { font-family: "Fraunces", Georgia, serif; margin-top: 0; }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .btn { padding: 10px 16px; border: 0; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+    .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+    .btn.small { padding: 6px 10px; font-size: 0.82rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tabs button { flex: 1; padding: 8px; border: 1px solid var(--rule); background: var(--paper); cursor: pointer; font-weight: 600; }
+    .tabs button.active { background: var(--nav-dark); color: #fff; border-color: var(--nav-dark); }
+    .card-actions { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .status-msg { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
+
+    .get-in-touch {
+      margin-top: 64px;
+      min-height: 360px;
+      background:
+        linear-gradient(rgba(17, 19, 21, 0.45), rgba(17, 19, 21, 0.52)),
+        url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&q=80") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 48px 24px;
+    }
+    .get-in-touch h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      letter-spacing: 0.05em;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+    .get-in-touch p { margin: 6px 0; font-size: 1.08rem; }
+    .get-in-touch a { color: var(--coral); font-weight: 700; text-decoration: none; }
+    .plane-btn {
+      margin-top: 18px;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .plane-btn:hover { color: var(--coral); transform: translateY(-2px); }
+
+    .ig-section {
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .ig-header {
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ig-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0;
+    }
+    .ig-tile {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .ig-tile img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .ig-tile:hover img { transform: scale(1.05); }
+
+    .newsletter-band {
+      background: var(--surface);
+      padding: 52px 24px;
+      text-align: center;
+    }
+    .newsletter-band h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2rem;
+      margin: 0 0 8px;
+    }
+    .newsletter-band p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+    .newsletter-form {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      border: 1px solid #D1D5DB;
+      background: var(--paper);
+    }
+    .newsletter-form input {
+      flex: 1;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+    }
+    .newsletter-form button {
+      border: 0;
+      background: var(--nav-dark);
+      color: #fff;
+      padding: 0 26px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .newsletter-form button:hover { background: var(--accent); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 21, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow: auto;
+      padding: 24px;
+    }
+    .modal-card img { width: 100%; max-height: 420px; object-fit: cover; margin-bottom: 14px; }
+
+    footer {
+      background: var(--nav-dark);
+      color: #D1D5DB;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1000px) {
+      .card-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .ig-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .workspace { grid-template-columns: 1fr; }
+      .sub-menu { position: static; }
+    }
+    @media (max-width: 620px) {
+      .card-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .ig-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form button { padding: 12px; }
+    }
+  
+    .collab-section {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 32px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 32px;
+    }
+    .eyebrow-coral {
+      color: var(--coral);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .collab-copy h2, .contact-section h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2.1rem;
+      margin: 0 0 14px;
+    }
+    .collab-copy p { color: var(--muted); margin: 0 0 14px; }
+    .collab-collage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .collab-collage img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--rule);
+    }
+    .contact-section {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 32px;
+    }
+    .contact-portrait {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border: 1px solid var(--rule);
+      display: block;
+    }
+    .contact-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .collab-section, .contact-section { grid-template-columns: 1fr; }
+      .contact-portrait { height: 320px; }
+      .contact-row { grid-template-columns: 1fr; }
+    }
+
+  
+    .featured-section {
+      background: var(--paper);
+      border-top: 1px solid var(--rule);
+      padding: 44px 24px;
+      text-align: center;
+    }
+    .featured-section h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.75rem;
+      margin: 0 0 24px;
+      display: inline-block;
+      padding: 0 18px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .featured-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px 22px;
+      align-items: center;
+    }
+    .featured-badge {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 12px 10px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 960px) { .featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  
+    /* Shooting-Star inspired masthead adapted for ZoneO */
+    .zo-topbar {
+      background: #2f3b26;
+      color: #f4f1ea;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .zo-topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .zo-topbar-links, .zo-topbar-icons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .zo-topbar a {
+      color: #f4f1ea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .zo-topbar a:hover { color: #ff9d82; }
+    .zo-masthead {
+      background: #ffffff;
+      border-bottom: 1px solid var(--rule);
+      padding: 26px 24px 18px;
+      text-align: center;
+    }
+    .zo-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .zo-emblem {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #2f3b26;
+      color: #faf7f2;
+      display: grid;
+      place-items: center;
+      border: 3px solid #e8dfd3;
+      flex-shrink: 0;
+    }
+    .zo-brand-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      margin: 0;
+      text-align: left;
+    }
+    .zo-tagline {
+      margin: 4px 0 0;
+      font-size: 0.76rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: left;
+    }
+    .zo-subnav {
+      max-width: 1100px;
+      margin: 18px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(42, 36, 33, 0.08);
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .zo-subnav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .zo-subnav a:hover { color: var(--accent); }
+    .zo-hero-banner {
+      width: 100%;
+      height: clamp(240px, 34vw, 390px);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--rule);
+    }
+    .zo-hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 720px) {
+      .zo-subnav { gap: 14px 20px; letter-spacing: 0.12em; }
+      .zo-emblem { width: 58px; height: 58px; }
+    }
+
+  
+    .zo-main-wrap {
+      max-width: 1240px;
+      margin: 36px auto 64px;
+      padding: 0 24px;
+    }
+    .zo-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .zo-section-head h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.85rem;
+      margin: 0;
+    }
+    #posts-grid, .posts-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 24px !important;
+      align-items: stretch;
+    }
+    .post-card {
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .post-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 980px) {
+      #posts-grid, .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 640px) {
+      #posts-grid, .posts-grid { grid-template-columns: 1fr !important; }
+    }
+
+  
+    /* Force natural vertical document scrolling */
+    html, body {
+      overflow-x: hidden !important;
+      overflow-y: scroll !important;
+      height: auto !important;
+      max-height: none !important;
+      position: static !important;
+      touch-action: pan-y pinch-zoom !important;
+    }
+    body > * {
+      max-height: none !important;
+    }
+
+  
+    /* Hero START EXPLORING CTA */
+    .zo-hero-banner {
+      position: relative;
+    }
+    .zo-hero-cta {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      padding: 14px 28px;
+      border: 2px solid #ffffff;
+      background: rgba(24, 24, 24, 0.52);
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      backdrop-filter: blur(2px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .zo-hero-cta:hover {
+      background: #ffffff;
+      color: #1f1f1f;
+      transform: translate(-50%, -52%);
+    }
+
+    /* Torn / Wave Dividers */
+    .zo-wave-divider {
+      display: block;
+      width: 100%;
+      height: 44px;
+      margin-top: -42px;
+      position: relative;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .zo-wave-end {
+      display: block;
+      width: 100%;
+      height: 52px;
+      margin-bottom: -2px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Featured Press Strip */
+    .zo-featured-strip {
+      max-width: 1200px;
+      margin: 28px auto 36px;
+      padding: 0 24px 12px;
+      text-align: center;
+    }
+    .zo-featured-heading {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 22px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+    .zo-featured-heading::before,
+    .zo-featured-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule, #dcd5cb);
+    }
+    .zo-featured-logos {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      align-items: center;
+    }
+    .zo-featured-logo {
+      padding: 12px 10px;
+      border: 1px solid rgba(42, 36, 33, 0.12);
+      background: #ffffff;
+      color: #4f5256;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.92rem;
+    }
+    @media (max-width: 820px) {
+      .zo-featured-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+  </style>
+<style id="zoneo-wave-style">
+  .zo-hero-banner { position: relative !important; overflow: hidden !important; }
+  .zo-hero-cta {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 20 !important;
+    padding: 14px 30px !important;
+    border: 2px solid #ffffff !important;
+    background: rgba(20, 24, 19, 0.62) !important;
+    color: #ffffff !important;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+  }
+  .zo-hero-cta:hover { background: #ffffff !important; color: #1f241d !important; }
+  .zo-wave-divider { display: block; width: 100%; height: 48px; margin-top: -44px; position: relative; z-index: 15; pointer-events: none; }
+  .zo-wave-end { display: block; width: 100%; height: 56px; margin-top: 32px; pointer-events: none; }
+  .zo-featured-strip { max-width: 1200px; margin: 24px auto 32px; padding: 0 24px; text-align: center; }
+  .zo-featured-heading { display: flex; align-items: center; gap: 18px; justify-content: center; margin-bottom: 20px; font-family: "Fraunces", Georgia, serif; font-size: 2rem; font-weight: 700; color: #1f241d; }
+  .zo-featured-heading::before, .zo-featured-heading::after { content: ""; flex: 1; height: 1px; background: #dcd5cb; }
+  .zo-featured-logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .zo-featured-logo { background: #fff; border: 1px solid #e2dbd0; padding: 12px 10px; font-family: "Fraunces", Georgia, serif; font-weight: 800; letter-spacing: 0.08em; color: #4a4f47; font-size: 0.9rem; }
+  @media (max-width: 820px) { .zo-featured-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+
+
+
+<style id="zoneo-panels-style">
+  .zo-panels-section {
+    max-width: 1360px;
+    margin: 28px auto 40px;
+    padding: 0 20px;
+  }
+  .zo-panels-grid {
+    display: flex;
+    gap: 10px;
+    height: clamp(320px, 40vw, 460px);
+    overflow: hidden;
+  }
+  .zo-panel-card {
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #ffffff;
+    background: #1d241b;
+    transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  }
+  .zo-panel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.04);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .zo-panel-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(12, 16, 14, 0.85) 0%,
+      rgba(12, 16, 14, 0.28) 55%,
+      rgba(12, 16, 14, 0.08) 100%
+    );
+    pointer-events: none;
+  }
+  .zo-panel-body {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+    z-index: 2;
+  }
+  .zo-panel-title {
+    margin: 0 0 6px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.15rem, 1.9vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .zo-panel-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.45s ease, opacity 0.35s ease;
+  }
+  .zo-panels-grid:hover .zo-panel-card:not(:hover) {
+    filter: brightness(0.82);
+  }
+  .zo-panel-card:hover,
+  .zo-panel-card.is-active {
+    flex-grow: 2.4;
+  }
+  .zo-panel-card:hover img,
+  .zo-panel-card.is-active img {
+    transform: scale(1);
+  }
+  .zo-panel-card:hover .zo-panel-desc,
+  .zo-panel-card.is-active .zo-panel-desc {
+    max-height: 84px;
+    opacity: 0.96;
+  }
+  @media (max-width: 820px) {
+    .zo-panels-grid { flex-direction: column; height: auto; }
+    .zo-panel-card { flex: none; height: 180px; }
+    .zo-panel-desc { max-height: 70px; opacity: 0.92; }
+  }
+</style>
+<style id="zoneo-boat-anim-style">
+  .zo-hero-banner {
+    position: relative !important;
+    overflow: hidden !important;
+    perspective: 1000px;
+  }
+  .zo-hero-banner img {
+    transform-origin: 50% 65%;
+    animation: zoBoatDrift 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .zo-hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: -12% -6%;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 85%, rgba(255, 255, 255, 0.08), transparent 60%),
+      repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.035) 0px,
+        rgba(255, 255, 255, 0.0) 6px,
+        rgba(15, 26, 22, 0.05) 12px
+      );
+    animation: zoWaterRipple 7s ease-in-out infinite alternate;
+  }
+  .zo-hero-cta {
+    z-index: 5 !important;
+    animation: zoCtaFloat 4.5s ease-in-out infinite;
+  }
+  @keyframes zoBoatDrift {
+    0% {
+      transform: scale(1.03) translate3d(-1.4%, 0.8%, 0) rotate(-0.25deg);
+    }
+    50% {
+      transform: scale(1.08) translate3d(0.6%, -0.6%, 0) rotate(0.2deg);
+    }
+    100% {
+      transform: scale(1.11) translate3d(1.6%, 1.0%, 0) rotate(-0.15deg);
+    }
+  }
+  @keyframes zoWaterRipple {
+    0% {
+      transform: translate3d(-1.5%, 4px, 0) scaleX(1.02);
+    }
+    100% {
+      transform: translate3d(1.5%, -5px, 0) scaleX(1.04);
+    }
+  }
+  @keyframes zoCtaFloat {
+    0%, 100% {
+      transform: translate(-50%, -50%);
+    }
+    50% {
+      transform: translate(-50%, calc(-50% - 4px));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zo-hero-banner img,
+    .zo-hero-banner::before,
+    .zo-hero-cta {
+      animation: none !important;
+    }
+  }
+</style>
+
+<style id="zoneo-featured-style">
+  .zo-featured-strip,
+  section#featured-section {
+    max-width: 1280px !important;
+    margin: 44px auto 52px !important;
+    padding: 0 24px !important;
+    background: transparent !important;
+    text-align: center !important;
+  }
+  .zo-featured-heading {
+    display: flex !important;
+    align-items: center !important;
+    gap: 28px !important;
+    justify-content: center !important;
+    margin: 0 0 34px !important;
+    font-family: "Fraunces", Georgia, serif !important;
+    font-size: clamp(2.25rem, 4.2vw, 3.15rem) !important;
+    font-weight: 800 !important;
+    color: var(--ink, #2a2421) !important;
+    letter-spacing: -0.015em !important;
+  }
+  .zo-featured-heading::before,
+  .zo-featured-heading::after {
+    content: "" !important;
+    flex: 1 !important;
+    height: 1.5px !important;
+    background: var(--rule, #dcd5cb) !important;
+  }
+  .zo-featured-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 34px 58px !important;
+    background: transparent !important;
+  }
+  .zo-featured-row + .zo-featured-row {
+    margin-top: 28px !important;
+    padding-top: 24px !important;
+    border-top: 1px dashed rgba(42, 36, 33, 0.14) !important;
+  }
+  .zo-featured-logo {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 6px 8px !important;
+    color: #4f5848 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+    font-family: "Fraunces", Georgia, serif !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.9;
+  }
+  .zo-featured-logo:hover {
+    color: #2f3b26 !important;
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  .zo-mark-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #8f9988;
+    color: #f7f4ee;
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+  .zo-mark-box {
+    border: 2.5px solid #4f5848;
+    padding: 4px 10px;
+    line-height: 1.05;
+    text-align: left;
+    font-size: 1.05rem;
+  }
+  .zo-mark-time {
+    font-size: 2.2rem;
+    letter-spacing: -0.04em;
+    color: #5b6454;
+  }
+  .zo-mark-tl {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.08;
+    text-align: left;
+    letter-spacing: 0.07em;
+    color: #4f5848;
+  }
+  .zo-mark-tl span {
+    color: #c85a32;
+    margin: 0 3px;
+  }
+  .zo-mark-sub {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #5b6454;
+  }
+  .zo-mark-pill {
+    border-bottom: 2px solid #c85a32;
+    padding-bottom: 3px;
+    font-size: 1.18rem;
+    color: #2f3b26;
+  }
+</style>
+<style id="zoneo-blonde-style">
+  .zo-start-hero {
+    position: relative;
+    max-width: 1320px;
+    margin: 24px auto 0;
+    min-height: 440px;
+    overflow: hidden;
+    border: 1px solid var(--rule, #dcd5cb);
+    background: #b88b63;
+  }
+  .zo-start-bg {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.92) contrast(1.03);
+  }
+  .zo-polaroid {
+    position: absolute;
+    width: 210px;
+    background: #fff;
+    padding: 8px 8px 22px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    z-index: 2;
+  }
+  .zo-polaroid img {
+    width: 100%;
+    height: 122px;
+    object-fit: cover;
+    display: block;
+  }
+  .zo-polaroid.p1 { right: 24px; top: 26px; transform: rotate(4deg); }
+  .zo-polaroid.p2 { right: 44px; bottom: 22px; transform: rotate(-3deg); }
+  .zo-start-card {
+    position: relative;
+    z-index: 3;
+    max-width: 620px;
+    margin: -410px auto 36px;
+    padding: 34px 36px;
+    background: rgba(47, 59, 38, 0.84);
+    color: #f7f4ee;
+    text-align: center;
+    backdrop-filter: blur(3px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .zo-start-card h2 {
+    margin: 0 0 12px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .zo-start-card p {
+    margin: 0 0 12px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+  .zo-signoff {
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    text-align: right;
+    margin: 6px 0 16px;
+    color: #f3d7c6;
+  }
+  .zo-start-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+  }
+  .zo-start-form input {
+    padding: 12px 14px;
+    border: none;
+    background: #ffffff;
+    color: #2a2421;
+    font-size: 0.92rem;
+  }
+  .zo-start-form button {
+    padding: 12px 22px;
+    border: 1px solid #ffffff;
+    background: #c85a32;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .zo-steps-bar {
+    max-width: 1180px;
+    margin: 26px auto 34px;
+    padding: 14px 24px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    text-align: center;
+    border-top: 1px solid var(--rule, #dcd5cb);
+    border-bottom: 1px solid var(--rule, #dcd5cb);
+  }
+  .zo-step-link {
+    text-decoration: none;
+    color: #5c534d;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .zo-step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e6ddd2;
+    color: #2f3b26;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .zo-plan-box {
+    max-width: 780px;
+    margin: 24px auto 44px;
+    padding: 18px;
+    background: #fbf7f2;
+    border: 1px solid #e6d7c8;
+  }
+  .zo-plan-inner {
+    border: 1px solid #d9c2ae;
+    padding: 34px 36px;
+    text-align: center;
+  }
+  .zo-plan-inner h3 {
+    margin: 0 0 22px;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #2f3b26;
+  }
+  .zo-plan-list {
+    list-style: disc;
+    display: inline-block;
+    text-align: left;
+    margin: 0 auto 26px;
+    padding-left: 20px;
+    line-height: 2.1;
+    color: #8f5d43;
+  }
+  .zo-plan-cta {
+    display: inline-block;
+    padding: 12px 26px;
+    background: #ead7c7;
+    color: #2a2421;
+    text-decoration: none;
+    letter-spacing: 0.14em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .zo-blonde-footer {
+    max-width: 1240px;
+    margin: 36px auto 48px;
+    padding: 28px 24px 0;
+    border-top: 3px solid #ead7c7;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1.1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .zo-footer-nav a {
+    display: block;
+    text-decoration: none;
+    color: #5c534d;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 0;
+  }
+  .zo-footer-stamp {
+    text-align: center;
+    font-family: "Fraunces", Georgia, serif;
+    color: #6b625b;
+  }
+  .zo-stamp-box {
+    display: inline-block;
+    border: 2px solid #6b625b;
+    border-radius: 12px;
+    padding: 8px 16px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+  }
+  @media (max-width: 900px) {
+    .zo-polaroid { display: none; }
+    .zo-start-card { margin-top: -390px; padding: 24px 20px; }
+    .zo-start-form { grid-template-columns: 1fr; }
+    .zo-steps-bar { grid-template-columns: repeat(2, 1fr); }
+    .zo-blonde-footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header id="top">
+    <div class="zo-topbar">
+      <div class="zo-topbar-inner">
+        <div class="zo-topbar-links">
+          <a href="#posts-grid">Blog</a>
+          <a href="#featured-section">Media &amp; Awards</a>
+          <a href="#posts-grid">Published Work</a>
+          <a href="#gallery-section">Visual Storytelling</a>
+          <a href="#work-with-me">Speaking</a>
+          <a href="#work-with-me">Work With Me</a>
+          <a href="#lets-talk">Contact Me</a>
+        </div>
+        <div class="zo-topbar-icons" aria-label="Social and Search">
+          <a href="#ig-section" title="Instagram">IG</a>
+          <a href="#work-with-me" title="LinkedIn">IN</a>
+          <a href="#gallery-section" title="YouTube">YT</a>
+          <a href="#lets-talk" title="Search" onclick="document.getElementById('searchInput')?.focus()">Search</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="zo-masthead">
+      <a class="zo-brand-lockup" href="#top">
+        <span class="zo-emblem" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+            <circle cx="34" cy="14" r="3.5" fill="#faf7f2"/>
+            <path d="M4 37L17 20L26 31L33 22L44 37H4Z" fill="#faf7f2" fill-opacity="0.9"/>
+            <circle cx="24" cy="27" r="2.5" fill="#2f3b26"/>
+          </svg>
+        </span>
+        <span>
+          <h1 class="zo-brand-title">ZoneO</h1>
+          <p class="zo-tagline">Slow, Soulful, Sustainable Travel</p>
+        </span>
+      </a>
+
+      <nav class="zo-subnav" aria-label="Primary Travel Sections">
+        <a href="#work-with-me">About Me</a>
+        <a href="#posts-grid">My Travels</a>
+        <a href="#posts-grid">Field Guides</a>
+        <a href="#gallery-section">Conscious Travel</a>
+        <a href="#lets-talk">Workshops</a>
+      </nav>
+    </div>
+
+    <div class="zo-hero-banner">
+      <img
+        src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800&q=85"
+        alt="Misty autumn trees and travel horizon"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1800&q=85';"
+      />
+    </div>
+<!-- ZONEO_PANELS_START -->
+<section class="zo-panels-section" id="zo-story-panels" aria-label="ZoneO Interactive Story Panels">
+  <div class="zo-panels-grid" id="zoPanelsGrid">
+    <a class="zo-panel-card is-active" href="#posts-grid">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1400&q=85" alt="Field notes and route planning" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80';" />
+      <div class="zo-panel-body">
+        <h3 class="zo-panel-title">Field Notes</h3>
+        <p class="zo-panel-desc">Permits, slow transit windows, and practical tips across 60 guides.</p>
+      </div>
+    </a>
+    <a class="zo-panel-card" href="#posts-grid">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1400&q=85" alt="Mountain lake and alpine horizon" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80';" />
+      <div class="zo-panel-body">
+        <h3 class="zo-panel-title">Discover ZoneO</h3>
+        <p class="zo-panel-desc">Jump straight into #60 ? #1 world dispatches in descending order.</p>
+      </div>
+    </a>
+    <a class="zo-panel-card" href="#work-with-me">
+      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1400&q=85" alt="Coastal highway travel story" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80';" />
+      <div class="zo-panel-body">
+        <h3 class="zo-panel-title">Collabs &amp; Press</h3>
+        <p class="zo-panel-desc">Brand campaigns, tourism boards, and visual storytelling briefs.</p>
+      </div>
+    </a>
+    <a class="zo-panel-card" href="#gallery-section">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1400&q=85" alt="Evening peaks and frames" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80';" />
+      <div class="zo-panel-body">
+        <h3 class="zo-panel-title">Perfect Day</h3>
+        <p class="zo-panel-desc">Single-day itineraries built around golden hour, food, and quiet trails.</p>
+      </div>
+    </a>
+  </div>
+</section>
+<script>
+(function () {
+  const grid = document.getElementById("zoPanelsGrid");
+  if (!grid) return;
+  const cards = [...grid.querySelectorAll(".zo-panel-card")];
+  cards.forEach((card) => {
+    card.addEventListener("mouseenter", () => {
+      cards.forEach((c) => c.classList.remove("is-active"));
+      card.classList.add("is-active");
+    });
+  });
+})();
+</script>
+<!-- ZONEO_PANELS_END -->
+
+
+
+  </header>
+
+<!-- ZONEO_WAVE_START -->
+<svg class="zo-wave-divider" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#f7f4ee" d="M0,38 L60,30 L120,45 L190,26 L260,42 L340,28 L420,46 L510,24 L600,43 L690,29 L780,45 L870,25 L960,44 L1050,27 L1140,46 L1240,29 L1340,42 L1440,30 L1440,70 L0,70 Z"></path>
+</svg>
+
+<!-- ZONEO_WAVE_END -->
+  <main style="max-width:1240px;margin:36px auto;padding:0 24px;">
+    <div id="posts-grid" class="posts-grid"></div>
+  </main>
+
+  <section class="hero" id="top">
+    <div>
+      <h1>Blog</h1>
+      <p>Recent travel blog posts</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-heading" id="blog-grid">
+      <h2>Latest Dispatches</h2>
+      <div class="filter-bar" id="regionFilters"></div>
+      <div class="status-msg" id="postStatus"></div>
+    </div>
+
+    <div class="card-grid" id="postsGrid"></div>
+
+    <div class="grid-footer">
+      <span class="status-msg" id="postCountLabel"></span>
+      <button class="btn secondary" type="button" id="toggleAllBtn" onclick="toggleShowAll()">Show All 20+ Posts</button>
+    </div>
+
+    <section class="gallery-section" id="gallery-section">
+      <div class="gallery-banner">Some pictures from our travels</div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel" id="composer-section">
+        <h2 id="composerTitle">Publish a Travel Story</h2>
+        <input id="postTitle" type="text" placeholder="Headline (e.g. 5 Days in Meghalaya)" />
+        <input id="postTags" type="text" placeholder="Tags (e.g. Asia, Hiking, Bucket List)" />
+        <textarea id="postContent" placeholder="Write your trip notes..."></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="savePostBtn" type="button">Publish Post</button>
+          <button class="btn secondary" id="cancelEditBtn" type="button" style="display:none;">Cancel Edit</button>
+        </div>
+      </div>
+
+      <div class="panel" id="auth-section">
+        <div id="authLoggedOut">
+          <div class="tabs">
+            <button type="button" id="tabLogin" class="active">Login</button>
+            <button type="button" id="tabRegister">Register</button>
+          </div>
+          <input id="authName" type="text" placeholder="Full Name" style="display:none;" />
+          <input id="authEmail" type="email" placeholder="Email" />
+          <input id="authPassword" type="password" placeholder="Password" />
+          <button class="btn" style="width:100%;" id="authSubmitBtn" type="button">Sign In</button>
+        </div>
+
+        <div id="authLoggedIn" style="display:none;">
+          <h3>Signed in</h3>
+          <div id="currentUserLabel" style="color:var(--muted);margin-bottom:12px;"></div>
+          <button class="btn secondary" style="width:100%;" id="logoutBtn" type="button">Logout</button>
+        </div>
+        <div class="status-msg" id="authStatus"></div>
+      </div>
+    </section>
+  </main>
+
+  
+  <section class="collab-section" id="work-with-me">
+    <div class="collab-copy">
+      <div class="eyebrow-coral">Work With Me</div>
+      <h2>Collabs &amp; Field Media</h2>
+      <p>Together with tourism boards, eco-lodges, and gear brands, I craft grounded itineraries, destination essays, and visual stories for curious travelers.</p>
+      <p>Every guide on this site is built around real routes, transit realities, and field photography?from high-altitude ridges to coastal towns.</p>
+      <p>Available for press trips, custom route planning, sponsored dispatches, and aerial/editorial campaigns.</p>
+    </div>
+    <div class="collab-collage">
+      <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80" alt="Desert expedition" loading="lazy" />
+      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=80" alt="Heritage architecture" loading="lazy" />
+      <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=900&q=80" alt="Eco stay and terraces" loading="lazy" />
+      <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80" alt="Cultural landmark" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="contact-section" id="lets-talk">
+    <img class="contact-portrait" src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80" alt="Mountain expedition" loading="lazy" />
+    <div>
+      <div class="eyebrow-coral">Contact</div>
+      <h2>Let?s talk!</h2>
+      <form onsubmit="handleInlineContact(event)">
+        <div class="contact-row">
+          <input id="inlineName" type="text" required placeholder="Name*" />
+          <input id="inlineEmail" type="email" required placeholder="Email*" />
+          <input id="inlineSubject" type="text" placeholder="Subject" />
+        </div>
+        <textarea id="inlineMessage" required placeholder="Your Message"></textarea>
+        <button class="btn" type="submit">Submit</button>
+        <div class="status-msg" id="inlineContactStatus"></div>
+      </form>
+    </div>
+  </section>
+
+
+  <section class="get-in-touch" id="contact-banner">
+    <div>
+      <h2>Get In Touch</h2>
+      <p>Feel free to <a href="#composer-section" onclick="openContactModal(event)">contact me</a> if you have travel questions, comments, or suggestions.</p>
+      <p>I’ll try to get back to you!</p>
+      <button class="plane-btn" type="button" aria-label="Send message" onclick="openContactModal(event)">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.8 2.2a1 1 0 0 0-1.05-.18L2.6 9.3a1 1 0 0 0 .06 1.88l6.78 2.38 2.38 6.78a1 1 0 0 0 1.88.06l7.28-18.15a1 1 0 0 0-.18-1.05ZM12.8 18.2l-1.62-4.62 6.45-6.45-6.45 5.14L6.56 10.6 19.6 5.4l-6.8 12.8Z"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="ig-section" id="instagram-section">
+    <div class="ig-header">◎ Instagram</div>
+    <div class="ig-strip" id="igStrip"></div>
+  </section>
+
+  <section class="newsletter-band" id="newsletter-section">
+    <h2>Newsletter</h2>
+    <p>Subscribe to my newsletter for more blog posts &amp; tips. Let’s stay updated!</p>
+    <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+      <input id="newsletterEmail" type="email" required placeholder="Email..." />
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="status-msg" id="newsletterStatus"></div>
+  </section>
+
+  <div class="modal-backdrop" id="readerModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <img id="modalImg" src="" alt="" style="display:none;" />
+      <div class="card-tags" id="modalTags"></div>
+      <h2 id="modalTitle" style="font-family:'Fraunces',serif;margin:6px 0 12px;"></h2>
+      <p id="modalBody" style="margin:0 0 18px;"></p>
+      <div id="contactFormBox" style="display:none;">
+        <input id="contactName" type="text" placeholder="Your Name" />
+        <input id="contactEmail" type="email" placeholder="Your Email" />
+        <textarea id="contactMessage" placeholder="Your travel question or note..."></textarea>
+        <button class="btn" type="button" onclick="submitContactNote()">Send Note</button>
+        <div class="status-msg" id="contactStatus"></div>
+        <br />
+      </div>
+      <button class="btn secondary" type="button" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  
+  <!-- ZONEO_FEATURED_START -->
+<section class="zo-featured-strip" id="featured-section" aria-label="Featured In">
+  <h2 class="zo-featured-heading">Featured</h2>
+  <div class="zo-featured-row">
+    <div class="zo-featured-logo" aria-label="USA Today">
+      <span class="zo-mark-circle">ZO</span>
+      <span style="font-size:1.25rem;line-height:1.05;text-align:left;">USA<br>TODAY</span>
+    </div>
+    <div class="zo-featured-logo" aria-label="NBC News">
+      <svg width="58" height="38" viewBox="0 0 42 28" fill="none" aria-hidden="true">
+        <ellipse cx="11" cy="15" rx="3" ry="8" transform="rotate(-38 11 15)" fill="#7d8776"/>
+        <ellipse cx="16" cy="11" rx="3" ry="8" transform="rotate(-18 16 11)" fill="#5b6454"/>
+        <ellipse cx="21" cy="10" rx="3" ry="8" fill="#2f3b26"/>
+        <ellipse cx="26" cy="11" rx="3" ry="8" transform="rotate(18 26 11)" fill="#6b7564"/>
+        <ellipse cx="31" cy="15" rx="3" ry="8" transform="rotate(38 31 15)" fill="#8f9988"/>
+      </svg>
+      <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.02rem;letter-spacing:0.14em;">NEWS</span>
+    </div>
+    <div class="zo-featured-logo zo-mark-time" aria-label="Time">TIME</div>
+    <div class="zo-featured-logo zo-mark-box" aria-label="BBC Travel">BBC<br>TRAVEL</div>
+    <div class="zo-featured-logo zo-mark-tl" aria-label="Travel and Leisure">TRAVEL<span>+</span><br>LEISURE</div>
+  </div>
+  <div class="zo-featured-row">
+    <div class="zo-featured-logo zo-mark-pill">CONDE NAST</div>
+    <div class="zo-featured-logo zo-mark-sub">NATIONAL GEOGRAPHIC</div>
+    <div class="zo-featured-logo zo-mark-pill">AFAR</div>
+    <div class="zo-featured-logo zo-mark-sub">LONELY PLANET</div>
+  </div>
+</section>
+<!-- ZONEO_FEATURED_END -->
+<!-- ZONEO_BLONDE_START -->
+<section class="zo-start-hero" id="start-here">
+  <img class="zo-start-bg" src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600&q=85" alt="Desert dunes and slow caravan trail" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1400&q=80';" />
+  <div class="zo-polaroid p1">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=80" alt="Field frame 1" loading="lazy" />
+  </div>
+  <div class="zo-polaroid p2">
+    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=700&q=80" alt="Field frame 2" loading="lazy" />
+  </div>
+</section>
+<div class="zo-start-card">
+  <h2>Start Here</h2>
+  <p>Hi, I'm Kavi! I built ZoneO to share slow, soulful routes, permits, and field photography across 60 world guides.</p>
+  <p>Subscribe for fresh dispatches, route sheets, and creator notes.</p>
+  <div class="zo-signoff">xo, Kavi</div>
+  <form class="zo-start-form" onsubmit="event.preventDefault(); alert('Subscribed to ZoneO dispatches!');">
+    <input type="text" placeholder="Name" required />
+    <input type="email" placeholder="Email Address" required />
+    <button type="submit">Subscribe</button>
+  </form>
+</div>
+
+<nav class="zo-steps-bar" aria-label="Starter Steps">
+  <a class="zo-step-link" href="#zo-story-panels"><span class="zo-step-num">1</span>Get Inspired</a>
+  <a class="zo-step-link" href="#plan-your-trip"><span class="zo-step-num">2</span>Plan Your Trip</a>
+  <a class="zo-step-link" href="#posts-grid"><span class="zo-step-num">3</span>Field Guides</a>
+  <a class="zo-step-link" href="#gallery-section"><span class="zo-step-num">4</span>Photo Stories</a>
+  <a class="zo-step-link" href="#work-with-me"><span class="zo-step-num">5</span>Collabs</a>
+</nav>
+
+<section class="zo-plan-box" id="plan-your-trip">
+  <div class="zo-plan-inner">
+    <h3>Plan Your Trip</h3>
+    <ul class="zo-plan-list">
+      <li><a href="#posts-grid" style="color:inherit;text-decoration:none;">60 Descending World Guides (#60 ? #1)</a></li>
+      <li><a href="#posts-grid" style="color:inherit;text-decoration:none;">Permits, Timing &amp; Booking Windows</a></li>
+      <li><a href="#gallery-section" style="color:inherit;text-decoration:none;">Light, Lens &amp; Camera Field Notes</a></li>
+      <li><a href="#work-with-me" style="color:inherit;text-decoration:none;">Sustainable Tourism &amp; Creator Briefs</a></li>
+    </ul>
+    <div><a class="zo-plan-cta" href="#posts-grid">View More Articles</a></div>
+  </div>
+</section>
+<!-- ZONEO_BLONDE_END -->
+
+  <!-- ZONEO_WAVE_START -->
+<svg class="zo-wave-end" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#2f3b26" d="M0,42 C180,12 340,64 540,36 C740,10 920,58 1140,32 C1280,16 1370,38 1440,28 L1440,70 L0,70 Z"></path>
+</svg>
+<!-- ZONEO_WAVE_END -->
+<!-- ZONEO_BLONDE_START -->
+<div class="zo-blonde-footer">
+  <div class="zo-footer-nav">
+    <a href="#top">Home</a>
+    <a href="#start-here">Start Here</a>
+    <a href="#posts-grid">Blog</a>
+    <a href="#featured-section">Press</a>
+    <a href="#lets-talk">Contact</a>
+  </div>
+  <form onsubmit="event.preventDefault(); alert('Joined ZoneO notes!');">
+    <p style="margin:0 0 12px;color:#5c534d;">Get fresh destination notes and field guides from ZoneO.</p>
+    <input type="text" placeholder="FIRST NAME" style="width:100%;border:0;border-bottom:1px solid #c9bfb5;background:transparent;padding:10px 4px;margin-bottom:10px;" />
+    <input type="email" placeholder="EMAIL ADDRESS" style="width:100%;border:0;border-bottom:1px solid #c9bfb5;background:transparent;padding:10px 4px;margin-bottom:14px;" />
+    <button type="submit" style="padding:10px 22px;border:1px solid #2f3b26;background:#fff;color:#2f3b26;letter-spacing:0.14em;font-size:0.78rem;cursor:pointer;">SIGN UP</button>
+  </form>
+  <div class="zo-footer-stamp">
+    <div style="font-size:0.82rem;letter-spacing:0.22em;text-transform:uppercase;">The Go-To Index<br>For <em>Slow</em> Field Travel</div>
+    <div class="zo-stamp-box">ZONEO ? EST. 2026</div>
+  </div>
+</div>
+<!-- ZONEO_BLONDE_END -->
+  <footer>
+    ZoneO — Warm Paper Editorial Edition · Express, JWT &amp; MongoDB Atlas
+  </footer>
+
+  <script>
+    const API_BASE =
+      location.hostname === "127.0.0.1" || location.hostname === "localhost"
+        ? "http://localhost:5000/api"
+        : "https://YOUR-RENDER-BACKEND.onrender.com/api";
+
+    const REGIONS = {
+      "Africa": ["Egypt", "Morocco", "Kenya", "South Africa"],
+      "Americas": ["Peru", "Patagonia", "Mexico", "Canada"],
+      "Asia": ["China", "Japan", "India", "Bhutan"],
+      "Caribbean": ["Barbados", "Jamaica", "Saint Lucia"],
+      "Europe": ["Dolomites", "Switzerland", "Greece", "Iceland"],
+      "Middle East": ["Jordan", "Lebanon", "Oman"],
+      "Oceania": ["New Zealand", "Fiji", "Australia"]
+    };
+
+        const STARTER_POSTS = [
+      {
+            "title": "6 Things To Book In Advance For A Kauai Trip",
+            "tags": [
+                  "Americas",
+                  "Hawaii",
+                  "Planning"
+            ],
+            "img": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80",
+            "content": "If you're planning to visit the island of Kauai, you're probably wondering whether you need to book anything early. Haena State Park permits, boat charters, and ridge camp passes sell out weeks ahead. (Guide #60)"
+      },
+      {
+            "title": "Doors-Off Helicopter Tour Of Kauai: Review & Photos",
+            "tags": [
+                  "Americas",
+                  "Hawaii",
+                  "Scenic Flights"
+            ],
+            "img": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80",
+            "content": "The Na Pali coast on Kauai is arguably one of the sharpest coastlines in the world, and flying doors-off at golden hour reveals fluted valleys you can't see from the shore. (Guide #59)"
+      },
+      {
+            "title": "How To Hike The Kalalau Trail In Kauai",
+            "tags": [
+                  "Americas",
+                  "Hawaii",
+                  "Hiking"
+            ],
+            "img": "https://images.unsplash.com/photo-1548919973-5cef591cdbc9?w=900&q=80",
+            "content": "I've hiked the Kalalau ridge approaches multiple times, and the river crossings plus switchbacks demand early starts and proper footwear. (Guide #58)"
+      },
+      {
+            "title": "11 Must-Do Hikes In The Italian Dolomites",
+            "tags": [
+                  "Europe",
+                  "Dolomites",
+                  "Bucket List"
+            ],
+            "img": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80",
+            "content": "Seceda at sunrise and Tre Cime loops reward anyone willing to trade hotel lie-ins for cold alpine air and rifugio espresso. (Guide #57)"
+      },
+      {
+            "title": "10 Scenic Ridge Walks Across Switzerland",
+            "tags": [
+                  "Europe",
+                  "Switzerland",
+                  "Alps"
+            ],
+            "img": "https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=900&q=80",
+            "content": "Cog railways get you to high saddles fast, but the quieter panorama trails between Lauterbrunnen and Murren hold the best views. (Guide #56)"
+      },
+      {
+            "title": "9 Things To Do In Shanghai On Your First Visit",
+            "tags": [
+                  "Asia",
+                  "China",
+                  "Cities"
+            ],
+            "img": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=80",
+            "content": "Pair early-morning walks in Former French Concession lanes with a sunset ferry across the Huangpu River. (Guide #55)"
+      },
+      {
+            "title": "8 Ways To Experience Petra Without Crowds",
+            "tags": [
+                  "Middle East",
+                  "Jordan",
+                  "History"
+            ],
+            "img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80",
+            "content": "Enter through the Siq right as gates open, then hike up to the Monastery steps while most day-trippers are still at the Treasury. (Guide #54)"
+      },
+      {
+            "title": "7 Ring Road Detours In Iceland Worth Extra Days",
+            "tags": [
+                  "Europe",
+                  "Iceland",
+                  "Road Trips"
+            ],
+            "img": "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80",
+            "content": "Skip rushing straight to Vik?detour into Snaefellsnes sea cliffs and east-fjord fishing harbors. (Guide #53)"
+      },
+      {
+            "title": "6 Quiet Temples In Kyoto Behind The Lantern Streets",
+            "tags": [
+                  "Asia",
+                  "Japan",
+                  "Culture"
+            ],
+            "img": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=900&q=80",
+            "content": "Moss courtyards in Rakuhoku stay hushed even in peak autumn if you go before 8 AM. (Guide #52)"
+      },
+      {
+            "title": "5 Calm Beaches In Barbados For Morning Swims",
+            "tags": [
+                  "Caribbean",
+                  "Barbados",
+                  "Beaches"
+            ],
+            "img": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=80",
+            "content": "Paynes Bay and Carlisle stay clear at first light before trade winds pick up along the coast. (Guide #51)"
+      },
+      {
+            "title": "4 Lessons From Acclimatizing For Machu Picchu",
+            "tags": [
+                  "Americas",
+                  "Peru",
+                  "Trekking"
+            ],
+            "img": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=900&q=80",
+            "content": "Spend two nights in Cusco, hydrate slowly, and keep your daypack under 6 kg before starting the stone trails. (Guide #50)"
+      },
+      {
+            "title": "3 Nights In Wadi Rum: Jeep Routes & Camp Notes",
+            "tags": [
+                  "Middle East",
+                  "Jordan",
+                  "Desert"
+            ],
+            "img": "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900&q=80",
+            "content": "Choose camps tucked inside rock arches rather than open flats so evening wind doesn't rattle your tent. (Guide #49)"
+      },
+      {
+            "title": "5 Riads & Rooftop Courtyards In Marrakech",
+            "tags": [
+                  "Africa",
+                  "Morocco",
+                  "Architecture"
+            ],
+            "img": "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=80",
+            "content": "Zellige tilework, plunge pools, and quiet inner gardens make the medina feel worlds away from Jemaa el-Fnaa. (Guide #48)"
+      },
+      {
+            "title": "4 Milford Sound Boat Times That Actually Matter",
+            "tags": [
+                  "Oceania",
+                  "New Zealand",
+                  "Fiords"
+            ],
+            "img": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80",
+            "content": "First-light cruises catch low mist clinging to Mitre Peak; midday rain turns every cliff into a waterfall. (Guide #47)"
+      },
+      {
+            "title": "6 Double-Decker Root Bridges In Meghalaya",
+            "tags": [
+                  "Asia",
+                  "India",
+                  "Rainforest"
+            ],
+            "img": "https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80",
+            "content": "Carry grip socks for wet basalt steps and check monsoon river levels before descending to Nongriat. (Guide #46)"
+      },
+      {
+            "title": "5 Sunset Spots In Santorini Away From Oia",
+            "tags": [
+                  "Europe",
+                  "Greece",
+                  "Islands"
+            ],
+            "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=80",
+            "content": "Akrotiri lighthouse paths and Imerovigli ledges give wide caldera views without shoulder-to-shoulder crowds. (Guide #45)"
+      },
+      {
+            "title": "4 Conservancy Rules That Improve A Kenya Safari",
+            "tags": [
+                  "Africa",
+                  "Kenya",
+                  "Wildlife"
+            ],
+            "img": "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=900&q=80",
+            "content": "Off-road tracking permissions and limited vehicle caps keep sightings ethical and unhurried. (Guide #44)"
+      },
+      {
+            "title": "5 Wind-Proof Days In Torres del Paine, Patagonia",
+            "tags": [
+                  "Americas",
+                  "Patagonia",
+                  "Mountains"
+            ],
+            "img": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=80",
+            "content": "Always treat Mirador Las Torres as a weather-window hike?if clouds lift at 2 PM, move immediately. (Guide #43)"
+      },
+      {
+            "title": "4 Shuttle Hacks For Banff & Moraine Lake",
+            "tags": [
+                  "Americas",
+                  "Canada",
+                  "Lakes"
+            ],
+            "img": "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=900&q=80",
+            "content": "Book Parks Canada connectors early and hike up Sentinel Pass if you want quiet alpine basins. (Guide #42)"
+      },
+      {
+            "title": "3 High-Altitude Monasteries To Pace In Bhutan",
+            "tags": [
+                  "Asia",
+                  "Bhutan",
+                  "Heritage"
+            ],
+            "img": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&q=80",
+            "content": "Space Tiger's Nest after two valley days so your lungs adjust to the 3,100 m climb. (Guide #41)"
+      },
+      {
+            "title": "4 Coral Coast Snorkel Coves In Fiji",
+            "tags": [
+                  "Oceania",
+                  "Fiji",
+                  "Reefs"
+            ],
+            "img": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&q=80",
+            "content": "Drift with outgoing slack tide and wear rash guards to protect both skin and staghorn coral. (Guide #40)"
+      },
+      {
+            "title": "5 Temple Stops Between Luxor & Aswan",
+            "tags": [
+                  "Africa",
+                  "Egypt",
+                  "Antiquities"
+            ],
+            "img": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=900&q=80",
+            "content": "Karnak and Philae shine brightest in low-angle morning sun before desert heat peaks. (Guide #39)"
+      },
+      {
+            "title": "4 Blue Mountain Trails & Coffee Stops In Jamaica",
+            "tags": [
+                  "Caribbean",
+                  "Jamaica",
+                  "Highlands"
+            ],
+            "img": "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=900&q=80",
+            "content": "Start before dawn for ridge mist views, then cool off at north-coast limestone springs. (Guide #38)"
+      },
+      {
+            "title": "5 Bus vs Ferry Tactics On The Amalfi Coast",
+            "tags": [
+                  "Europe",
+                  "Italy",
+                  "Coast"
+            ],
+            "img": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=900&q=80",
+            "content": "Ferries save hours between Positano and Amalfi whenever swells stay calm. (Guide #37)"
+      },
+      {
+            "title": "4 High Passes On A Ladakh Road Trip",
+            "tags": [
+                  "Asia",
+                  "India",
+                  "Overland"
+            ],
+            "img": "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=900&q=80",
+            "content": "Carry cash for remote dhabas, verify inner-line permits in Leh, and watch for afternoon meltwater. (Guide #36)"
+      },
+      {
+            "title": "3 Stargazing Nights In Chile's Atacama Desert",
+            "tags": [
+                  "Americas",
+                  "Chile",
+                  "Astronomy"
+            ],
+            "img": "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=900&q=80",
+            "content": "Align tours with new-moon weeks and pack thermal base layers?desert nights drop fast. (Guide #35)"
+      },
+      {
+            "title": "5 Coastal Drives Around Cape Town",
+            "tags": [
+                  "Africa",
+                  "South Africa",
+                  "Coast"
+            ],
+            "img": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=900&q=80",
+            "content": "Chapman's Peak toll road plus Boulders boardwalk makes a clean single-day loop. (Guide #34)"
+      },
+      {
+            "title": "4 Ridge Trails Around Queenstown",
+            "tags": [
+                  "Oceania",
+                  "New Zealand",
+                  "Adventure"
+            ],
+            "img": "https://images.unsplash.com/photo-1493246047187-72c18dd1ban6?w=900&q=80",
+            "content": "Ben Lomond saddle gives sweeping Lake Wakatipu views without committing to the full summit. (Guide #33)"
+      },
+      {
+            "title": "3 Cave Hotel Tips For Cappadocia",
+            "tags": [
+                  "Middle East",
+                  "Turkey",
+                  "Bucket List"
+            ],
+            "img": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=80",
+            "content": "Pick terraces facing Goreme valley and keep a backup morning in case wind grounds balloons. (Guide #32)"
+      },
+      {
+            "title": "4 Piton Viewpoints In Saint Lucia",
+            "tags": [
+                  "Caribbean",
+                  "Saint Lucia",
+                  "Islands"
+            ],
+            "img": "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=900&q=80",
+            "content": "Tet Paul Nature Trail frames both Gros and Petit Piton cleanly in under an hour. (Guide #31)"
+      },
+      {
+            "title": "5 Boulder Loops Across Hampi",
+            "tags": [
+                  "Asia",
+                  "India",
+                  "Ruins"
+            ],
+            "img": "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=900&q=80",
+            "content": "Rent a scooter for Vittala temple early, then cross the river for sunset boulders. (Guide #30)"
+      },
+      {
+            "title": "4 Single-Track Glens In The Scottish Highlands",
+            "tags": [
+                  "Europe",
+                  "Scotland",
+                  "Road Trips"
+            ],
+            "img": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80",
+            "content": "Glen Etive and Glencoe reward patience with low clouds and zero rush. (Guide #29)"
+      },
+      {
+            "title": "5 Mole & Mezcal Stops In Oaxaca",
+            "tags": [
+                  "Americas",
+                  "Mexico",
+                  "Food"
+            ],
+            "img": "https://images.unsplash.com/photo-1464278533981-564db0d1a0b6?w=900&q=80",
+            "content": "Ask local markets which stall finished grinding fresh cacao that morning. (Guide #28)"
+      },
+      {
+            "title": "4 Dune Camps In Sossusvlei, Namibia",
+            "tags": [
+                  "Africa",
+                  "Namibia",
+                  "Desert"
+            ],
+            "img": "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=900&q=80",
+            "content": "Staying inside the park gate lets you reach Big Daddy ridge before harsh noon glare. (Guide #27)"
+      },
+      {
+            "title": "3 Outer Reef Liveaboard Lessons, Australia",
+            "tags": [
+                  "Oceania",
+                  "Australia",
+                  "Diving"
+            ],
+            "img": "https://images.unsplash.com/photo-1511497584788-876760111969?w=900&q=80",
+            "content": "Check swell forecasts for mooring stability and bring motion-sickness tabs for transit. (Guide #26)"
+      },
+      {
+            "title": "5 Wadi Pools & Canyons In Oman",
+            "tags": [
+                  "Middle East",
+                  "Oman",
+                  "Canyons"
+            ],
+            "img": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=900&q=80",
+            "content": "Water shoes make boulder hops in Wadi Shab far easier and safer. (Guide #25)"
+      },
+      {
+            "title": "4 Rainforest Hikes In Dominica",
+            "tags": [
+                  "Caribbean",
+                  "Dominica",
+                  "Jungle"
+            ],
+            "img": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=900&q=80",
+            "content": "Boiling Lake requires a certified guide and steady pacing through volcanic steam vents. (Guide #24)"
+      },
+      {
+            "title": "5 Morning Alms & Courtyard Cafes In Chiang Mai",
+            "tags": [
+                  "Asia",
+                  "Thailand",
+                  "Culture"
+            ],
+            "img": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=900&q=80",
+            "content": "Keep respectful distance during alms rounds and explore Wat Phan Tao's teak hall. (Guide #23)"
+      },
+      {
+            "title": "4 Fishing Villages To Base In Lofoten",
+            "tags": [
+                  "Europe",
+                  "Norway",
+                  "Arctic"
+            ],
+            "img": "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=900&q=80",
+            "content": "Reine and Nusfjord pack dramatic red rorbuer cabins against steep granite walls. (Guide #22)"
+      },
+      {
+            "title": "5 Mist Trail & Valley Loops In Yosemite",
+            "tags": [
+                  "Americas",
+                  "USA",
+                  "Hiking"
+            ],
+            "img": "https://images.unsplash.com/photo-1505144808419-1957a94ca61e?w=900&q=80",
+            "content": "Start at Happy Isles before 7 AM to beat waterfall spray queues. (Guide #21)"
+      },
+      {
+            "title": "4 Spice Farms & Stone Town Lanes, Zanzibar",
+            "tags": [
+                  "Africa",
+                  "Tanzania",
+                  "Coast"
+            ],
+            "img": "https://images.unsplash.com/photo-1498550744921-75f79806b8a7?w=900&q=80",
+            "content": "Late-afternoon dhow sails beat midday heat along Kendwa's shoreline. (Guide #20)"
+      },
+      {
+            "title": "4 Bay Of Fires & Freycinet Stops, Tasmania",
+            "tags": [
+                  "Oceania",
+                  "Australia",
+                  "Hiking"
+            ],
+            "img": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900&q=80",
+            "content": "Wineglass Bay lookout is short, but continuing to Hazards Beach cuts crowds sharply. (Guide #19)"
+      },
+      {
+            "title": "4 Cedar Forests & Coastal Ruins, Lebanon",
+            "tags": [
+                  "Middle East",
+                  "Lebanon",
+                  "Cities"
+            ],
+            "img": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=900&q=80",
+            "content": "Combine Byblos harbor walks with a mountain lunch overlooking the Qadisha valley. (Guide #18)"
+      },
+      {
+            "title": "3 Windward Coast Drives In Aruba",
+            "tags": [
+                  "Caribbean",
+                  "Aruba",
+                  "Coast"
+            ],
+            "img": "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=900&q=80",
+            "content": "Stick to marked tracks near the natural pool and carry extra water. (Guide #17)"
+      },
+      {
+            "title": "4 Salt Flat Timing In Rann Of Kutch",
+            "tags": [
+                  "Asia",
+                  "India",
+                  "Bucket List"
+            ],
+            "img": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900&q=80",
+            "content": "Full-moon nights turn the white crust bright silver; bring sunglasses for glare. (Guide #16)"
+      },
+      {
+            "title": "5 Crater Lakes Across Sao Miguel, Azores",
+            "tags": [
+                  "Europe",
+                  "Portugal",
+                  "Volcanoes"
+            ],
+            "img": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=900&q=80",
+            "content": "Check live webcams at Sete Cidades before driving up?fog rolls in fast. (Guide #15)"
+      },
+      {
+            "title": "4 Red Rock Switchbacks On Ruta 40, Salta",
+            "tags": [
+                  "Americas",
+                  "Argentina",
+                  "Road Trips"
+            ],
+            "img": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=900&q=80",
+            "content": "Fuel up in Cafayate and watch for free-grazing livestock on blind bends. (Guide #14)"
+      },
+      {
+            "title": "3 Raincoat Rules At Victoria Falls",
+            "tags": [
+                  "Africa",
+                  "Zambia",
+                  "Nature"
+            ],
+            "img": "https://images.unsplash.com/photo-1520986606214-8b456906c813?w=900&q=80",
+            "content": "High-water spray soaks cameras completely; use dry bags on the Devil's Pool path. (Guide #13)"
+      },
+      {
+            "title": "4 Lagoon Transfers In Bora Bora",
+            "tags": [
+                  "Oceania",
+                  "French Polynesia",
+                  "Lagoons"
+            ],
+            "img": "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=900&q=80",
+            "content": "Confirm boat transfer cutoffs with your guesthouse?evening arrivals cost extra. (Guide #12)"
+      },
+      {
+            "title": "3 Float & Mud Notes At The Dead Sea",
+            "tags": [
+                  "Middle East",
+                  "Jordan",
+                  "Wellness"
+            ],
+            "img": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=900&q=80",
+            "content": "Never shave the same morning you enter high-salinity water, and rinse immediately. (Guide #11)"
+      },
+      {
+            "title": "4 Sandbar Walks In Turks & Caicos",
+            "tags": [
+                  "Caribbean",
+                  "Turks & Caicos",
+                  "Beaches"
+            ],
+            "img": "https://images.unsplash.com/photo-1528164344705-47542687000d?w=900&q=80",
+            "content": "Grace Bay stays calm, while Chalk Sound's turquoise inlets are best by kayak. (Guide #10)"
+      },
+      {
+            "title": "4 High-Village Stops In Spiti Valley",
+            "tags": [
+                  "Asia",
+                  "India",
+                  "High Passes"
+            ],
+            "img": "https://images.unsplash.com/photo-1552832230-c01970474beb?w=900&q=80",
+            "content": "Kaza and Langza sit above 4,000 m?pack offline maps since signal drops often. (Guide #9)"
+      },
+      {
+            "title": "4 Cliff Paths Between Cinque Terre Villages",
+            "tags": [
+                  "Europe",
+                  "Italy",
+                  "Trails"
+            ],
+            "img": "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?w=900&q=80",
+            "content": "Check which segments are open before buying trail cards; trains back up coastal hikers. (Guide #8)"
+      },
+      {
+            "title": "4 Island-Hopping Rules In The Galapagos",
+            "tags": [
+                  "Americas",
+                  "Ecuador",
+                  "Wildlife"
+            ],
+            "img": "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=900&q=80",
+            "content": "Sanitize boots between landings and keep a strict 2-meter buffer around sea lions. (Guide #7)"
+      },
+      {
+            "title": "4 Rest Camp Strategies In Kruger",
+            "tags": [
+                  "Africa",
+                  "South Africa",
+                  "Safari"
+            ],
+            "img": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900&q=80",
+            "content": "Gates open at dawn?line up 20 minutes early for leopard activity along riverbeds. (Guide #6)"
+      },
+      {
+            "title": "3 Lagoon Routes In The Cook Islands",
+            "tags": [
+                  "Oceania",
+                  "Cook Islands",
+                  "Islands"
+            ],
+            "img": "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=900&q=80",
+            "content": "Rarotonga's cross-island track is muddy after rain; Aitutaki's lagoon cruises are best booked a day ahead. (Guide #5)"
+      },
+      {
+            "title": "4 Heritage Courtyards In Sharjah",
+            "tags": [
+                  "Middle East",
+                  "UAE",
+                  "Museums"
+            ],
+            "img": "https://images.unsplash.com/photo-1473625247510-8ceb17609439?w=900&q=80",
+            "content": "Late-afternoon museum visits pair easily with waterfront walks in the Heart of Sharjah. (Guide #4)"
+      },
+      {
+            "title": "3 Spice Estate Stops In Grenada",
+            "tags": [
+                  "Caribbean",
+                  "Grenada",
+                  "Spice Trails"
+            ],
+            "img": "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=900&q=80",
+            "content": "Nutmeg cooperatives and Grand Etang crater trails make an easy half-day loop. (Guide #3)"
+      },
+      {
+            "title": "4 Mekong Sunsets In Luang Prabang",
+            "tags": [
+                  "Asia",
+                  "Laos",
+                  "Heritage"
+            ],
+            "img": "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=900&q=80",
+            "content": "Climb Mount Phousi for dusk, then head to night-market side alleys for khao soi. (Guide #2)"
+      },
+      {
+            "title": "4 Sea-Cliff Loops In The Faroe Islands",
+            "tags": [
+                  "Europe",
+                  "Denmark",
+                  "Cliffs"
+            ],
+            "img": "https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?w=900&q=80",
+            "content": "Check local hiking fees and wind advisories before walking out to Kallur lighthouse. (Guide #1)"
+      }
+];
+
+    const GALLERY_PHOTOS = [
+      { title: "Machu Picchu Ridge, Peru", url: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80" },
+      { title: "Red Canyon Highway", url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=80" },
+      { title: "Agra Archway, India", url: "https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80" },
+      { title: "Highland Valley Mist", url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80" },
+      { title: "Monument Buttes, Utah", url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80" },
+      { title: "Turquoise Lagoon, Caribbean", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80" },
+      { title: "Alpine Lake Rowboats, Dolomites", url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=80" },
+      { title: "Great Wall Autumn Ridge", url: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=900&q=80" },
+      { title: "Iceland Waterfall Trail", url: "https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=900&q=80" },
+      { title: "Kyoto Timber Lanes", url: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=80" },
+      { title: "Marrakech Courtyards", url: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=900&q=80" },
+      { title: "Santorini Cliffside", url: "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900&q=80" },
+      { title: "Savanna Horizon", url: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=80" },
+      { title: "Coral Cove Shore", url: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=80" },
+      { title: "Nile Sandstone Dawn", url: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=900&q=80" },
+      { title: "Emerald Rice Terraces", url: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=900&q=80" }
+    ];
+
+    const IG_PHOTOS = [
+      { title: "Palm Coastline", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80" },
+      { title: "Sea Stack Bay", url: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=700&q=80" },
+      { title: "Wildlife Trail", url: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=700&q=80" },
+      { title: "Mountain Lake", url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700&q=80" },
+      { title: "Limestone Peaks", url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700&q=80" },
+      { title: "Rice Terraces", url: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=700&q=80" },
+      { title: "Desert Canyon", url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=700&q=80" },
+      { title: "Heritage Arch", url: "https://images.unsplash.com/photo-1548013146-72479768bada?w=700&q=80" },
+      { title: "Alpine Ridge", url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80" },
+      { title: "Glacier Cascade", url: "https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=700&q=80" },
+      { title: "Old Town Alley", url: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700&q=80" },
+      { title: "Sunset Highway", url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=80" }
+    ];
+
+    let activeFilter = "All";
+    let showAllPosts = true;
+    let authMode = "login";
+    let editingPostId = null;
+    let combinedPosts = [...STARTER_POSTS];
+
+    function getToken() { return localStorage.getItem("token"); }
+    function getUser() {
+      try { return JSON.parse(localStorage.getItem("user") || "null"); } catch { return null; }
+    }
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function buildMegaMenu() {
+      const menu = document.getElementById("megaMenu");
+      const entries = Object.entries(REGIONS);
+      menu.innerHTML = entries.map(([region, places], idx) => `
+        <div class="region-item ${idx === 0 ? "active" : ""}" onmouseenter="setActiveRegion(this)">
+          <button class="region-btn" type="button"><span>🌍 ${region}</span><span>›</span></button>
+          <div class="sub-menu">
+            ${places.map(p => `<a href="#blog-grid" onclick="filterByRegion('${region}', '${p}')">${p}</a>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+    window.toggleDestinations = function(e) {
+      e.stopPropagation();
+      document.getElementById("destDropdown").classList.toggle("open");
+    };
+    window.setActiveRegion = function(el) {
+      document.querySelectorAll(".region-item").forEach(n => n.classList.remove("active"));
+      el.classList.add("active");
+    };
+    document.addEventListener("click", () => document.getElementById("destDropdown").classList.remove("open"));
+
+    function buildFilters() {
+      const bar = document.getElementById("regionFilters");
+      const all = ["All", ...Object.keys(REGIONS)];
+      bar.innerHTML = all.map(r => `
+        <button class="chip ${activeFilter === r ? "active" : ""}" type="button" onclick="filterByRegion('${r}')">${r}</button>
+      `).join("");
+    }
+    window.filterByRegion = function(region, place = "") {
+      activeFilter = region;
+      buildFilters();
+      renderPosts();
+      if (place) {
+        document.getElementById("postStatus").textContent = `Showing ${region} — filtered for ${place}`;
+      }
+    };
+    window.toggleShowAll = function() {
+      showAllPosts = !showAllPosts;
+      renderPosts();
+    };
+
+    function buildGallery() {
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = GALLERY_PHOTOS.map((g, i) => `
+        <button class="gallery-tile" type="button" onclick="openGallery(${i})">
+          <img src="${g.url}" alt="${escapeHtml(g.title)}" />
+        </button>
+      `).join("");
+    }
+    window.openGallery = function(idx) {
+      const g = GALLERY_PHOTOS[idx];
+      if (!g) return;
+      document.getElementById("contactFormBox").style.display = "none";
+      document.getElementById("modalImg").src = g.url;
+      document.getElementById("modalImg").style.display = "block";
+      document.getElementById("modalTags").textContent = "Travel Gallery";
+      document.getElementById("modalTitle").textContent = g.title;
+      document.getElementById("modalBody").textContent = "Captured from our travel archive.";
+      document.getElementById("readerModal").style.display = "flex";
+    };
+
+    function buildInstagramStrip() {
+      const strip = document.getElementById("igStrip");
+      strip.innerHTML = IG_PHOTOS.map((item, i) => `
+        <button class="ig-tile" type="button" title="${escapeHtml(item.title)}" onclick="openIg(${i})">
+          <img src="${item.url}" alt="${escapeHtml(item.title)}" />
+        </button>
+      `).join("");
+    }
+    window.openIg = function(idx) {
+      const item = IG_PHOTOS[idx];
+      if (!item) return;
+      document.getElementById("contactFormBox").style.display = "none";
+      document.getElementById("modalImg").src = item.url;
+      document.getElementById("modalImg").style.display = "block";
+      document.getElementById("modalTags").textContent = "Instagram Dispatch";
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalBody").textContent = "Field snapshot from the latest route.";
+      document.getElementById("readerModal").style.display = "flex";
+    };
+
+    window.openContactModal = function(e) {
+      if (e) e.preventDefault();
+      document.getElementById("modalImg").style.display = "none";
+      document.getElementById("modalTags").textContent = "Contact";
+      document.getElementById("modalTitle").textContent = "Send a Travel Note";
+      document.getElementById("modalBody").textContent = "Questions, route tips, or collaboration notes.";
+      document.getElementById("contactStatus").textContent = "";
+      document.getElementById("contactFormBox").style.display = "block";
+      document.getElementById("readerModal").style.display = "flex";
+    };
+    window.submitContactNote = function() {
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const msg = document.getElementById("contactMessage").value.trim();
+      const status = document.getElementById("contactStatus");
+      if (!email || !msg) {
+        status.textContent = "Email and message are required.";
+        return;
+      }
+      status.textContent = `Note recorded for ${name || email}.`;
+      document.getElementById("contactMessage").value = "";
+    };
+
+    window.handleSubscribe = function(e) {
+      e.preventDefault();
+      const input = document.getElementById("newsletterEmail");
+      const status = document.getElementById("newsletterStatus");
+      status.textContent = `Subscribed ${input.value.trim()} to travel updates.`;
+      input.value = "";
+    };
+
+    function renderPosts() {
+      const grid = document.getElementById("postsGrid");
+      const currentUser = getUser();
+      const token = getToken();
+
+      const filtered = activeFilter === "All"
+        ? combinedPosts
+        : combinedPosts.filter(p => (p.tags || []).some(t => t.toLowerCase().includes(activeFilter.toLowerCase())));
+
+      const pool = filtered.length ? filtered : combinedPosts;
+      const visible = showAllPosts ? pool : pool.slice(0, 6);
+
+      document.getElementById("postCountLabel").textContent = `Showing ${visible.length} of ${pool.length} posts`;
+      document.getElementById("toggleAllBtn").textContent = showAllPosts ? "Compact View (6)" : `Show All (${pool.length})`;
+
+      grid.innerHTML = visible.map((post, idx) => {
+        const id = post._id || post.id;
+        const img = post.img || GALLERY_PHOTOS[idx % GALLERY_PHOTOS.length].url;
+        const tagsText = (post.tags && post.tags.length) ? post.tags.map(escapeHtml).join(" ◇ ") : "Travel ◇ Dispatch";
+        const excerpt = escapeHtml((post.content || "").slice(0, 140)) + ((post.content || "").length > 140 ? "..." : "");
+        const canManage = Boolean(id) && Boolean(token) && (!post.author?.email || !currentUser?.email || post.author.email === currentUser.email);
+        return `
+          <article class="travel-card">
+            <img src="${img}" alt="${escapeHtml(post.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80';" />
+            <div class="travel-card-body">
+              <div class="guide-badge">#${post.guideNo ?? (pool.length - idx)}</div>
+              <div class="card-tags">${tagsText}</div>
+              <h3>${escapeHtml(post.title)}</h3>
+              <div class="card-rule"></div>
+              <p>${excerpt}</p>
+              <button class="read-more-btn" type="button" onclick="openPostModal(${idx})">Read More »</button>
+              ${canManage ? `
+                <div class="card-actions">
+                  <button class="btn secondary small" type="button" onclick='startEdit(${JSON.stringify(id)}, ${JSON.stringify(post.title || "")}, ${JSON.stringify((post.tags || []).join(", "))}, ${JSON.stringify(post.content || "")})'>Edit</button>
+                  <button class="btn secondary small" type="button" onclick='deletePost(${JSON.stringify(id)})'>Delete</button>
+                </div>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.openPostModal = function(idx) {
+      const post = combinedPosts[idx];
+      if (!post) return;
+      document.getElementById("contactFormBox").style.display = "none";
+      document.getElementById("modalImg").src = post.img || GALLERY_PHOTOS[0].url;
+      document.getElementById("modalImg").style.display = "block";
+      document.getElementById("modalTags").textContent = (post.tags || []).join(" ◇ ") || "Travel Dispatch";
+      document.getElementById("modalTitle").textContent = post.title;
+      document.getElementById("modalBody").textContent = post.content || "";
+      document.getElementById("readerModal").style.display = "flex";
+    };
+    window.closeModal = function() {
+      document.getElementById("readerModal").style.display = "none";
+    };
+
+    function syncAuthUI() {
+      const token = getToken();
+      const user = getUser();
+      const loggedIn = Boolean(token);
+      document.getElementById("authLoggedOut").style.display = loggedIn ? "none" : "block";
+      document.getElementById("authLoggedIn").style.display = loggedIn ? "block" : "none";
+      document.getElementById("navAuthLink").textContent = loggedIn ? "Account" : "Login";
+      document.getElementById("currentUserLabel").textContent = user?.email || user?.name || "Member";
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("authName").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
+      document.getElementById("authStatus").textContent = "";
+    }
+    document.getElementById("tabLogin").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("tabRegister").addEventListener("click", () => setAuthMode("register"));
+
+    document.getElementById("authSubmitBtn").addEventListener("click", async () => {
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const status = document.getElementById("authStatus");
+      status.textContent = "Please wait...";
+
+      const endpoint = authMode === "login" ? "/auth/login" : "/auth/register";
+      const payload = authMode === "login" ? { email, password } : { name, email, password };
+      try {
+        const res = await fetch(`${API_BASE}${endpoint}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { status.textContent = data.message || `Error ${res.status}`; return; }
+        if (data.token) localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user || { email, name }));
+        status.textContent = authMode === "login" ? "Logged in!" : "Registered & signed in!";
+        syncAuthUI();
+        loadPosts();
+      } catch (err) {
+        status.textContent = `Network error: ${err.message}`;
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      resetComposer();
+      syncAuthUI();
+      loadPosts();
+      document.getElementById("authStatus").textContent = "Logged out.";
+    });
+
+    function resetComposer() {
+      editingPostId = null;
+      document.getElementById("composerTitle").textContent = "Publish a Travel Story";
+      document.getElementById("savePostBtn").textContent = "Publish Post";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postTags").value = "";
+      document.getElementById("postContent").value = "";
+    }
+    document.getElementById("cancelEditBtn").addEventListener("click", resetComposer);
+
+    document.getElementById("savePostBtn").addEventListener("click", async () => {
+      const token = getToken();
+      const status = document.getElementById("postStatus");
+      if (!token) { status.textContent = "Please login first to publish or edit posts."; return; }
+      const title = document.getElementById("postTitle").value.trim();
+      const tags = document.getElementById("postTags").value.split(",").map(t => t.trim()).filter(Boolean);
+      const content = document.getElementById("postContent").value.trim();
+      if (!title || !content) { status.textContent = "Title and content are required."; return; }
+
+      const url = editingPostId ? `${API_BASE}/posts/${editingPostId}` : `${API_BASE}/posts`;
+      const method = editingPostId ? "PUT" : "POST";
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+          body: JSON.stringify({ title, content, tags })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { status.textContent = data.message || `Save failed (${res.status})`; return; }
+        status.textContent = editingPostId ? "Post updated!" : "Post published!";
+        resetComposer();
+        loadPosts();
+      } catch (err) {
+        status.textContent = `Network error: ${err.message}`;
+      }
+    });
+
+    async function loadPosts() {
+      try {
+        const res = await fetch(`${API_BASE}/posts`);
+        const data = await res.json().catch(() => []);
+        const posts = Array.isArray(data) ? data : (data.posts || []);
+        const starterDesc = [...STARTER_POSTS].map((p, i) => ({ ...p, guideNo: p.guideNo || (STARTER_POSTS.length - i) })).sort((a, b) => (b.guideNo || 0) - (a.guideNo || 0));
+      } catch {
+        combinedPosts = [...STARTER_POSTS];
+      }
+      renderPosts();
+    }
+
+    window.startEdit = function(id, title, tags, content) {
+      editingPostId = id;
+      document.getElementById("composerTitle").textContent = "Edit Travel Story";
+      document.getElementById("savePostBtn").textContent = "Update Post";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      document.getElementById("postTitle").value = title;
+      document.getElementById("postTags").value = tags;
+      document.getElementById("postContent").value = content;
+      document.getElementById("composer-section").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.deletePost = async function(id) {
+      const token = getToken();
+      const status = document.getElementById("postStatus");
+      if (!token) { status.textContent = "Please login first to delete posts."; return; }
+      if (!confirm("Delete this story permanently?")) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/posts/${id}`, {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { status.textContent = data.message || `Delete failed (${res.status})`; return; }
+        if (editingPostId === id) resetComposer();
+        status.textContent = "Post deleted.";
+        loadPosts();
+      } catch (err) {
+        status.textContent = `Network error: ${err.message}`;
+      }
+    };
+
+    window.copyLink = async function() {
+      const status = document.getElementById("postStatus");
+      try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = "Link copied!";
+      } catch {
+        status.textContent = "Copy failed — copy the URL from the address bar.";
+      }
+    };
+
+    buildMegaMenu();
+    buildFilters();
+    buildGallery();
+    buildInstagramStrip();
+    syncAuthUI();
+    loadPosts();
+  
+    // STARTER_POSTS_SAFE_RENDER
+    window.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("posts-grid");
+      if (grid && grid.children.length === 0 && typeof STARTER_POSTS !== "undefined") {
+        grid.innerHTML = STARTER_POSTS.map((p, i) => `
+          <article class="post-card" style="background:#fff;border:1px solid #e8dfd3;padding:16px;">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block;" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80';" />
+            <div style="margin-top:12px;font-weight:700;color:#c85a32;">#${p.guideNo || (STARTER_POSTS.length - i)}</div>
+            <h3 style="margin:6px 0;font-family:Fraunces,Georgia,serif;">${p.title}</h3>
+            <p style="margin:0;color:#5c534d;font-size:0.95rem;">${p.content}</p>
+          </article>
+        `).join("");
+      }
+    });
+    </script>
+    
+    <script>
+    (function () {
+      function renderZoneOGrid() {
+        const grid = document.getElementById("posts-grid");
+        if (!grid || typeof STARTER_POSTS === "undefined") return;
+        const sorted = [...STARTER_POSTS]
+          .map((p, i) => ({ ...p, guideNo: p.guideNo || (STARTER_POSTS.length - i) }))
+          .sort((a, b) => (b.guideNo || 0) - (a.guideNo || 0));
+        grid.innerHTML = sorted.map((p) => {
+          const tags = Array.isArray(p.tags) ? p.tags.join(" ? ") : "";
+          const img = p.img || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80";
+          const safeTitle = String(p.title || "").replace(/"/g, "&quot;");
+          return `
+            <article class="post-card">
+              <img src="${img}" alt="${safeTitle}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80';" />
+              <div style="font-weight:700;color:#c85a32;font-size:0.82rem;">#${p.guideNo} ? ${tags}</div>
+              <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:1.12rem;line-height:1.3;">${p.title}</h3>
+              <p style="margin:0;color:#5c534d;font-size:0.9rem;line-height:1.5;">${p.content || ""}</p>
+            </article>
+          `;
+        }).join("");
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => setTimeout(renderZoneOGrid, 120));
+      } else {
+        setTimeout(renderZoneOGrid, 120);
+      }
+    })();
+    </script>
+
+<script>
+(function(){
+  const banner = document.querySelector(".zo-hero-banner") || document.querySelector("header");
+  if (banner && !banner.querySelector(".zo-hero-cta")) {
+    const a = document.createElement("a");
+    a.className = "zo-hero-cta";
+    a.href = "#posts-grid";
+    a.textContent = "Start Exploring";
+    banner.appendChild(a);
+  }
+})();
+</script>
+<!-- ZONEO_BOAT_ANIM_START -->
+<script>
+(function () {
+  const banner = document.querySelector(".zo-hero-banner");
+  const img = banner && banner.querySelector("img");
+  if (!banner || !img) return;
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const rect = banner.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+      const offsetY = (progress - 0.5) * 28;
+      banner.style.setProperty("--zo-parallax-y", offsetY.toFixed(1) + "px");
+      img.style.objectPosition = "50% " + (50 + (progress - 0.5) * 14).toFixed(1) + "%";
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+})();
+</script>
+<!-- ZONEO_BOAT_ANIM_END -->
+</body>
+</html>
